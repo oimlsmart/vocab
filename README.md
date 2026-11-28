@@ -122,3 +122,9 @@ The original one-shot scrapers that seeded each edition live in `scripts/histori
 ## License
 
 Copyright OIML. All terminology content is sourced from OIML publications.
+
+## Build notes (2026-11-28)
+
+- **concept-browser version**: package.json currently pins the git `main` branch (interim — flip to `^0.7.143` once the v0.7.143 tag is pushed and npm-publishes). The main branch carries the relation graph view and curation queues (concept-browser#262/#263/#266).
+- **Run generate via `npm run generate`** (the repo-local bin). A bare `concept-browser generate` resolves to a GLOBAL binary if one is installed (e.g. a mise-managed concept-browser@0.7.140), which predates the graph/curation features and silently produces a stale site. Check with `which -a concept-browser`.
+- **Order**: `npm run build` (the full pipeline) runs generate → edges in the correct order; if you run the phases manually, edges must come AFTER generate so relation graphs and labels match freshly generated concepts.
