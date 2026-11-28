@@ -9,7 +9,7 @@
   },
   "dependencies": {
     "@glossarist/concept-browser": "github:glossarist/concept-browser#main",
-    "glossarist": "^0.4.57"
+    "glossarist": "^0.4.65"
   },
   "overrides": {
     "sharp": "^0.35.0"
