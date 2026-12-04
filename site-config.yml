@@ -105,6 +105,15 @@ features:
   graph: true
   about: true
   search: true
+  # The register showcase: live, same-origin, and honest about failures.
+  ask: true
+  sparql: true
+  entities: vim-2012
+  agents: true
+  conformance: true
+  verification:
+    - viml-2022
+    - vim-2012
   powered_by:
     title: Glossarist
     url: https://glossarist.org
