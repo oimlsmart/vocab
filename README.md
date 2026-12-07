@@ -2,7 +2,7 @@
 
 [![Deploy](https://github.com/oimlsmart/vocab/actions/workflows/build_deploy.yml/badge.svg)](https://github.com/oimlsmart/vocab/actions/workflows/build_deploy.yml)
 
-Online terminology browser for the **International Vocabulary of Legal Metrology** (OIML V 1:2022), deployed at [oimlsmart.github.io/vocab](https://oimlsmart.github.io/vocab/).
+Online terminology browser for the OIML vocabularies (VIM/VIML editions and the OIML Complete Vocabulary). Canonical: [vocab.oimlsmart.org/vocab](https://vocab.oimlsmart.org/vocab/) (Cloudflare Worker + R2); [oimlsmart.github.io/vocab](https://oimlsmart.github.io/vocab/) is a static mirror. How the system works: [docs/spec/architecture.md](docs/spec/architecture.md).
 
 Built with the [Glossarist Concept Browser](https://github.com/glossarist/concept-browser) — a statically deployable SPA for browsing terminology datasets.
 
