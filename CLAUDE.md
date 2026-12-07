@@ -8,6 +8,18 @@ This is a deployment repository for the **VIML** (International Vocabulary of Le
 
 This is NOT a software project. It is a deployment configuration: site config, datasets, content pages, and CI.
 
+## Specifications
+
+Read `docs/spec/architecture.md` (how the whole system works end to end) and
+`docs/spec/goal.md` (the product goal, binding principles, boundaries)
+before making changes. The presentation deck lives in
+`docs/presentations/2026-12-viml-register/`.
+
+Serving note: production is the Cloudflare Worker at `vocab.oimlsmart.org`
+(immutable R2 builds ingested from this repo's `dist/` — see
+`docs/spec/architecture.md`); the GitHub Pages deployment described below
+remains a static mirror.
+
 ## Build commands
 
 ```sh
