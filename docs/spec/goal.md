@@ -58,7 +58,8 @@ verifiable (W3C-verifiable credentials per entry).
 - OIML SMART branding applied consistently to the root front door
   (glossarist-server) and the browser (this repo's build).
 - Accessibility: WCAG AA contrast, visible focus states, no horizontal
-  overflow at 390px, dark-mode support.
+  overflow at 390px, dark-mode support — measured by
+  `scripts/audit_brand.mjs` on a built `dist/` and on production.
 - All verification gates green: golden 46/46 on both origins, browser smoke
   13/13, unit tests and dataset validation.
 - The deck regenerated from fresh live captures, overflow gate passing.

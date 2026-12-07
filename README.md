@@ -25,7 +25,10 @@ vocab/├── site-config.yml          Site configuration (branding, features,
 │   ├── register.yaml        Dataset metadata and concept list
 │   └── concepts/            135 concept YAML files
 ├── logos/                    OIML logo files (SVG, light/dark variants)
-├── scripts/                  Ruby scraper scripts for generating the dataset
+│   └── brand/                Current-generation OIML SMART marks (icon and vocab variants)
+├── fonts/                    Self-hosted OIML SMART web fonts (WOFF2, fonts.css, OFL licenses)
+├── scripts/                  Build passes (inject-robots, inject-brand, sync-public-assets, audit_brand)
+│                             and Ruby dataset scripts
 └── .github/workflows/
     └── build_deploy.yml     CI: build + deploy to GitHub Pages
 ```
@@ -54,17 +57,16 @@ Each concept is a YAML file with English and French designations, definitions, n
 Prerequisites: Node.js 20+
 
 ```sh
-npm install --ignore-scripts @glossarist/concept-browser
-npm install --prefix node_modules/@glossarist/concept-browser sharp 2>/dev/null || true
-npx concept-browser build
+npm install
+npm run build
 ```
 
-The CLI reads `site-config.yml` from the current directory, fetches the dataset from `viml-glossarist/` (via `localPath`), generates static data, and builds the SPA into `dist/`.
+`npm run build` copies the self-hosted font kit into `public/fonts/`, runs `concept-browser build` (which reads `site-config.yml`, generates the static data from the datasets' `localPath`s and builds the SPA into `dist/`), then applies two post-build passes: `scripts/inject-robots.mjs` and `scripts/inject-brand.mjs`. The brand pass removes the package's Google Fonts tags, links the same-origin font kit and injects the brand stylesheet (see `docs/spec/architecture.md`, "Branding and accessibility").
 
 To preview the build:
 
 ```sh
-npx vite preview
+npm run preview
 ```
 
 ## Configuration
@@ -82,17 +84,22 @@ datasets:
     sourceRepo: https://github.com/oimlsmart/vocab
 
 branding:
-  primaryColor: "#004996"
-  logo:
-    localPath: logos/oiml-logo.svg
-    localLight: logos/oiml-logo-icon-light.svg
-    localDark: logos/oiml-logo-icon-dark.svg
+  primaryColor: "#004996"       # OIML SMART Brand Blue
+  fonts:                        # Fraunces / IBM Plex Sans / IBM Plex Mono, source: local
+    body:
+      family: IBM Plex Sans
+      source: local
+  logo:                         # the build copies these to public/logos/ and swaps them by theme
+    localPath: logos/brand/oiml-logo_icon-light.svg
+    localLight: logos/brand/oiml-logo_icon-light.svg
+    localDark: logos/brand/oiml-logo_icon-dark.svg
+  favicon: logos/brand/oiml-logo_icon-light.svg
 ```
 
 - **`basePath`** — sets the URL subpath for GitHub Pages. No `BASE_PATH` env var needed.
 - **`localPath`** — points to the local dataset directory. No `DATASET_SOURCE_*` env var needed.
 - **`ref`** — publication reference shown in the sidebar provenance section.
-- **Branding** — logo variants for light/dark mode, colors, Google Fonts.
+- **Branding** — OIML SMART marks for light/dark mode, palette colors, and the self-hosted font kit in `fonts/` (no font CDN; `source: google` would load one).
 
 The site supports English and French UI (`uiLanguages` in config). About pages are provided in both languages (`about.md`, `about-fra.md`).
 
@@ -102,7 +109,7 @@ Pushing to `main` triggers the GitHub Actions workflow (`.github/workflows/build
 
 1. Checks out the repo
 2. Installs `@glossarist/concept-browser` from npm
-3. Runs `npx concept-browser build`
+3. Runs `npm run build` (the build plus the robots and brand passes)
 4. Deploys `dist/` to GitHub Pages
 
 All configuration comes from `site-config.yml` — the only env var is `GITHUB_TOKEN`.

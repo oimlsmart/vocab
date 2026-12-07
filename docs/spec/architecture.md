@@ -34,10 +34,14 @@ second base.
 
 ## Build → serve pipeline
 
-1. **Site build.** `npm run build` (this repo) → `concept-browser build`
-   with `base_path: /vocab/`, then `scripts/inject-robots.mjs` → `dist/`
-   (site + `data/` interchange files). CI validates the datasets
-   (`scripts/validate_datasets.rb`) and builds on every push and PR.
+1. **Site build.** `npm run build` (this repo) → `scripts/sync-public-assets.mjs`
+   (copies the self-hosted font kit `fonts/` → `public/fonts/`), then
+   `concept-browser build` with `base_path: /vocab/`, then two post-build
+   passes over `dist/`: `scripts/inject-robots.mjs` and
+   `scripts/inject-brand.mjs` (brand stylesheet and same-origin font link,
+   Google Fonts tags removed — see "Branding and accessibility"). CI
+   validates the datasets (`scripts/validate_datasets.rb`) and builds on
+   every push and PR.
 2. **Upload.** The built tree goes to R2 under
    `builds/<build-id>/site/vocab/…` via glossarist-server's
    `scripts/upload-site-mount.mjs` (batched through the worker's
@@ -92,9 +96,61 @@ VIML 1968/2000/2013/2022 and VIM 1984/1984-Cor.1/1993/2007/2010/2012 plus
 ingest reads it and nothing else derives it. `scripts/historical/` seeded
 the editions once — do not re-run those.
 
+## Branding and accessibility (the browser build)
+
+The browser carries the OIML SMART identity (guide:
+`oimlsmart/branding/BRANDING.txt`; web tokens:
+`site-shell/src/styles/tokens.css`). The root front door applies the same
+tokens and loads the same font kit from `/vocab/fonts/`
+(glossarist/glossarist-server#152, pending deploy; until then production
+serves its previous palette). Sources in this repo:
+
+- `site-config.yml` `branding` — Brand Blue `#004996` primary, Midnight
+  Navy `#003369` dark; the font slots declare Fraunces (title, heading),
+  IBM Plex Sans (body) and IBM Plex Mono (mono) with `source: local`; the
+  header icon is the current-generation mark in `logos/brand/`, swapped by
+  theme, and is also the favicon source.
+- `fonts/` — the self-hosted WOFF2 kit with `fonts.css` and the OFL
+  licenses. Public pages load no font CDN.
+- `scripts/inject-brand.mjs` — the brand stylesheet, injected last in
+  `<head>` of every built page. Part one works around package defects in
+  `glossarist/concept-browser` (fixed upstream in
+  glossarist/concept-browser#308; each rule is dropped once a release
+  carries the fix and `package.json` bumps the pin): small-viewport
+  overflow (`mx-auto` on a flex item sizes it to min-content; the series
+  grid's 420px track minimum; the unwrapped view-mode toolbar), the
+  dark-mode accent (the package sets `--brand-primary` inline, so dark
+  mode kept the light-theme blue at about 1.6:1), and showcase components
+  that hardcode the package's default faces instead of the font slots.
+  Part two stays: muted ink steps aligned to WCAG AA values, and the
+  package's decorative gold mapped to the palette's warm accent.
+
+**Stated gap — dataset-colored chips and counts.** The package renders
+edition chips and counts with inline colors from the dataset `color:`
+entries. Older editions' light grays fail AA with white text in both
+themes (down to 1.3:1), and in dark mode the light variant is used as text
+on dark surfaces. Two fixes are possible and neither has been applied:
+theme-aware, luminance-aware text in the package, or a dataset color ramp
+compressed into an AA range in `site-config.yml` (which trades away the
+"older editions are lighter" cue). Owner decision.
+
+**No trackers, no external CDNs.** The build emits no third-party request.
+Production, however, is served with the Cloudflare Web Analytics beacon
+(`static.cloudflareinsights.com`) injected at the edge into `/vocab/` pages
+and the root front door — a zone setting, owner-lane (see below), and a
+standing exception to this principle until it is switched off.
+
 ## Verification gates — never claim done without them
 
 - This repo: `scripts/validate_datasets.rb` (CI) and a green `npm run build`.
+- Brand and accessibility gate: serve a built `dist/`
+  (`node docs/presentations/2026-12-viml-register/preview-proxy.mjs dist
+  8899`) and run `node scripts/audit_brand.mjs http://localhost:8899/vocab`.
+  It measures WCAG AA contrast in both color schemes, visible focus,
+  horizontal overflow at 390px across the person-facing routes, and
+  third-party requests; it exits non-zero on any failure outside the
+  exemption classes stated in its header (separators, inactive controls,
+  the dataset-colored gap above). It also runs against production.
 - glossarist-server: `npm test` + `npx tsc --noEmit`; the golden suite
   (`scripts/golden.mjs`, 46 cases) against **production and the dev origin**
   (run the dev origin with the **prod config**: `wrangler dev --remote`;
@@ -111,4 +167,7 @@ the editions once — do not re-run those.
 The `www.oimlsmart.org → vocab` redirect
 (oimlsmart/oimlsmart.github.io#157), the `w3id.org` permalink
 (glossarist-server#35), vocabulary-text licensing, zone/DNS changes,
-production item-class flags, and release version numbers.
+production item-class flags, release version numbers, and the Cloudflare
+Web Analytics beacon auto-injection on `vocab.oimlsmart.org` (contradicts
+the no-tracker principle; switched off in the zone's Web Analytics
+settings, not in any repository).
