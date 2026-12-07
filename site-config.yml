@@ -76,27 +76,40 @@ datasets:
 routing: []
 branding:
   primary_color: '#004996'
-  dark_color: '#003366'
+  dark_color: '#003369'
+  # OIML SMART type stack (site-shell/src/styles/tokens.css is the token
+  # source of truth): Fraunces for display headings, IBM Plex Sans for
+  # body UI, IBM Plex Mono for code. Faces are self-hosted from fonts/
+  # (no external CDN on the public pages), so the slots declare
+  # source: local and scripts/inject-brand.mjs links fonts/fonts.css.
   fonts:
-    header:
-      family: Source Serif 4
-      source: google
-      weights:
-      - 400
-      - 600
+    title:
+      family: Fraunces
+      source: local
+      category: serif
+    heading:
+      family: Fraunces
+      source: local
+      category: serif
     body:
-      family: Source Sans 3
-      source: google
-      weights:
-      - 400
-      - 500
-      - 700
+      family: IBM Plex Sans
+      source: local
+      category: sans-serif
+    mono:
+      family: IBM Plex Mono
+      source: local
+      category: monospace
   logo:
-    path: /logos/oiml-logo.svg
+    path: /logos/viml-logo.svg
     alt: OIML
-    local_path: logos/oiml-logo.svg
-    local_light: logos/oiml-logo-icon-light.svg
-    local_dark: logos/oiml-logo-icon-dark.svg
+    # Current-generation OIML SMART marks (copied from oimlsmart/branding,
+    # canonical names preserved under logos/brand/). The header slot is
+    # 32 px tall, so it carries the icon mark per the brand size rules;
+    # the vocab lockup variants are kept for larger placements.
+    local_path: logos/brand/oiml-logo_icon-light.svg
+    local_light: logos/brand/oiml-logo_icon-light.svg
+    local_dark: logos/brand/oiml-logo_icon-dark.svg
+  favicon: logos/brand/oiml-logo_icon-light.svg
   owner_name: OIML
   owner_url: https://www.oiml.org
 features:

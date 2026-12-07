@@ -26,7 +26,7 @@ remains a static mirror.
 # Install dependencies (concept-browser + plugins hoisted to top-level node_modules)
 npm install
 
-# Build the static site
+# Build the static site (font kit sync → concept-browser build → robots and brand passes)
 npm run build
 
 # Preview locally
@@ -34,6 +34,19 @@ npm run preview
 ```
 
 Output goes to `dist/`. All configuration is read from `site-config.yml` — no environment variables needed.
+
+## Branding
+
+The browser carries the OIML SMART identity: palette and marks from
+`~/src/oimlsmart/branding` (read its `BRANDING.txt` before touching
+styling), type stack from `site-shell/src/styles/tokens.css`, fonts
+self-hosted from `fonts/` — never a font CDN, never `source: google`.
+The brand stylesheet and its package-defect workarounds live in
+`scripts/inject-brand.mjs`; the rules to drop after a concept-browser
+release are marked `interim`. The gate is `scripts/audit_brand.mjs`
+(WCAG AA contrast in both themes, focus, 390px, third-party requests).
+Rationale, the stated dataset-color gap and the production tracker
+exception: `docs/spec/architecture.md`, "Branding and accessibility".
 
 ## Key files
 
@@ -47,7 +60,10 @@ Output goes to `dist/`. All configuration is read from `site-config.yml` — no 
 - `datasets/vim-2007/` — Glossarist v3 dataset for VIM 2007 (143 concepts)
 - `datasets/vim-1993/` — Glossarist v3 dataset for VIM 1993 (120 concepts, OCR)
 - `about-eng.md` / `about-fra.md` — Site-level about page content (English and French, covers both VIML and VIM)
-- `logos/` — OIML logo SVGs (main, light variant, dark variant)
+- `logos/` — OIML logo SVGs (main, light variant, dark variant); `logos/brand/` holds the current-generation OIML SMART marks (icon pair used in the header, vocab lockup pair)
+- `fonts/` — self-hosted OIML SMART web fonts (WOFF2, `fonts.css`, OFL licenses); `scripts/sync-public-assets.mjs` copies the kit into the build
+- `scripts/inject-robots.mjs`, `scripts/inject-brand.mjs` — post-build passes over `dist/` (robots meta; brand stylesheet + same-origin fonts, Google Fonts tags removed)
+- `scripts/audit_brand.mjs` — brand and accessibility gate (see docs/spec/architecture.md)
 - `scripts/validate_datasets.rb` — CI gate, dataset invariant validation (read-only)
 - `scripts/compare_viml_1968_index.rb` — Read-only comparator (viml-1968 index vs concepts)
 - `scripts/match_supersedes.rb` — Find supersedes relationships across editions (default `--dry-run`)
