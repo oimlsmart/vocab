@@ -76,6 +76,9 @@ datasets:
 routing: []
 branding:
   primary_color: '#004996'
+  # The dark-theme accent is the palette's Sky Blue (the light value would
+  # fail AA on the dark surfaces); supported since concept-browser 0.8.12.
+  dark_primary_color: '#61b4ff'
   dark_color: '#003369'
   # OIML SMART type stack (site-shell/src/styles/tokens.css is the token
   # source of truth): Fraunces for display headings, IBM Plex Sans for
@@ -177,6 +180,15 @@ dataset_translations:
   oiml-complete:
     fra:
       description: Index terminologique exhaustif dérivé des publications OIML — chaque entrée terminologique de chaque publication OIML est enregistrée, avec provenance complète. Environ 11 000 concepts à travers ~370 publications ; 5 langues (eng, fra, spa, deu, pol).
+# The package's default edition-series accent is an antique gold that is not
+# in the OIML SMART palette; colors.groupKind re-accents it to the palette's
+# warm accent (site-shell tokens.css --accent-3). Supported since
+# concept-browser 0.8.12.
+colors:
+  groupKind:
+    lineage:
+      light: '#d97706'
+      dark: '#fbbf24'
 copyright: OIML
 dataset_groups:
 - id: viml
