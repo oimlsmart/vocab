@@ -125,14 +125,20 @@ serves its previous palette). Sources in this repo:
   Part two stays: muted ink steps aligned to WCAG AA values, and the
   package's decorative gold mapped to the palette's warm accent.
 
-**Stated gap — dataset-colored chips and counts.** The package renders
-edition chips and counts with inline colors from the dataset `color:`
-entries. Older editions' light grays fail AA with white text in both
-themes (down to 1.3:1), and in dark mode the light variant is used as text
-on dark surfaces. Two fixes are possible and neither has been applied:
-theme-aware, luminance-aware text in the package, or a dataset color ramp
-compressed into an AA range in `site-config.yml` (which trades away the
-"older editions are lighter" cue). Owner decision.
+**Dataset-colored chips and counts — fix upstream, landing with the next
+pin bump.** The package renders edition chips and counts with inline colors
+from the dataset `color:` entries. Until 0.8.11 it painted white on the
+light variant and used the light variant as text in both themes, so older
+editions' light grays failed AA (down to 1.3:1). A color ramp compressed
+into an AA range cannot fix it — light grays are unreadable as text on a
+light surface at any lightness — so the fix is in the package:
+glossarist/concept-browser#309 chooses chip text from the background's
+measured luminance and uses a variant as text only when it clears 4.5:1
+(the color stays on the dot or border otherwise), leaving the colors
+themselves unchanged. Until this repo bumps to a release carrying it, the
+audit exempts that class and the exemption is stated in its header; the
+bump removes it. The current edition's dark variant is the brand's Sky
+Blue `#61b4ff`, which clears AA as text on the dark surfaces.
 
 **No trackers, no external CDNs — one exception.** The build emits no
 third-party request. Production is served with the Cloudflare Web Analytics

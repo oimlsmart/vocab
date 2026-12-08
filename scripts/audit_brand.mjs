@@ -21,8 +21,9 @@
  *   - separator glyphs (/, |, ·) and aria-hidden content: pure decoration
  *   - inactive controls (disabled / aria-disabled)
  *   - dataset-colored chips and counts: colors set inline by the package
- *     from site-config dataset colors. Known gap — the package must pick
- *     theme-aware text for them (see docs/spec/architecture.md).
+ *     from site-config dataset colors. Fixed upstream in
+ *     glossarist/concept-browser#309 — drop this exemption when
+ *     package.json bumps to a release that carries it.
  * Marker glyphs (→, ✦, ◆, ❖, …) are held to the 3:1 non-text threshold.
  *
  * Third-party requests fail the gate, with one allowance: the Cloudflare
