@@ -113,32 +113,26 @@ serves its previous palette). Sources in this repo:
 - `fonts/` — the self-hosted WOFF2 kit with `fonts.css` and the OFL
   licenses. Public pages load no font CDN.
 - `scripts/inject-brand.mjs` — the brand stylesheet, injected last in
-  `<head>` of every built page. Part one works around package defects in
-  `glossarist/concept-browser` (fixed upstream in
-  glossarist/concept-browser#308; each rule is dropped once a release
-  carries the fix and `package.json` bumps the pin): small-viewport
-  overflow (`mx-auto` on a flex item sizes it to min-content; the series
-  grid's 420px track minimum; the unwrapped view-mode toolbar), the
-  dark-mode accent (the package sets `--brand-primary` inline, so dark
-  mode kept the light-theme blue at about 1.6:1), and showcase components
-  that hardcode the package's default faces instead of the font slots.
-  Part two stays: muted ink steps aligned to WCAG AA values, and the
-  package's decorative gold mapped to the palette's warm accent.
+  `<head>` of every built page. Until 0.8.12 it also carried workarounds
+  for package defects (dark-mode accent, small-viewport overflow,
+  hardcoded showcase faces — glossarist/concept-browser#308 and #309);
+  0.8.12 carries those fixes and the workarounds are gone. What remains
+  is brand alignment: the muted ink steps aligned to AA-compliant
+  navy-slate values, and the package's decorative gold mapped to the
+  palette's warm accent (the edition-series accent is re-accented through
+  the `colors.groupKind` config channel).
 
-**Dataset-colored chips and counts — fix upstream, landing with the next
-pin bump.** The package renders edition chips and counts with inline colors
-from the dataset `color:` entries. Until 0.8.11 it painted white on the
-light variant and used the light variant as text in both themes, so older
-editions' light grays failed AA (down to 1.3:1). A color ramp compressed
-into an AA range cannot fix it — light grays are unreadable as text on a
-light surface at any lightness — so the fix is in the package:
-glossarist/concept-browser#309 chooses chip text from the background's
-measured luminance and uses a variant as text only when it clears 4.5:1
-(the color stays on the dot or border otherwise), leaving the colors
-themselves unchanged. Until this repo bumps to a release carrying it, the
-audit exempts that class and the exemption is stated in its header; the
-bump removes it. The current edition's dark variant is the brand's Sky
-Blue `#61b4ff`, which clears AA as text on the dark surfaces.
+**Dataset-colored chips and counts.** The package renders edition chips
+and counts with inline colors from the dataset `color:` entries. Until
+0.8.11 it painted white on the light variant and used the light variant as
+text in both themes, so older editions' light grays failed AA (down to
+1.3:1). A compressed color ramp could not have fixed it — light grays are
+unreadable as text on a light surface at any lightness — so the fix is in
+the package: concept-browser 0.8.12 (glossarist/concept-browser#309)
+chooses chip text from the background's measured luminance and uses a
+variant as text only when it clears 4.5:1, leaving the colors unchanged.
+The pin is `^0.8.12`, the audit carries no exemption for this class, and
+the current edition's dark variant is the brand's Sky Blue `#61b4ff`.
 
 **No trackers, no external CDNs — one exception.** The build emits no
 third-party request. Production is served with the Cloudflare Web Analytics
@@ -157,8 +151,8 @@ brand audit allows that host and nothing else.
   horizontal overflow at 390px across the person-facing routes, and
   third-party requests (the zone's analytics beacon is reported, not
   counted); it exits non-zero on any failure outside the exemption classes
-  stated in its header (separators, inactive controls, the dataset-colored
-  gap above). It also runs against production.
+  stated in its header (separator glyphs, inactive controls). It also runs
+  against production.
 - glossarist-server: `npm test` + `npx tsc --noEmit`; the golden suite
   (`scripts/golden.mjs`, 46 cases) against **production and the dev origin**
   (run the dev origin with the **prod config**: `wrangler dev --remote`;

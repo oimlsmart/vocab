@@ -20,11 +20,10 @@
  * which is a WCAG exemption or a stated, owned gap:
  *   - separator glyphs (/, |, ·) and aria-hidden content: pure decoration
  *   - inactive controls (disabled / aria-disabled)
- *   - dataset-colored chips and counts: colors set inline by the package
- *     from site-config dataset colors. Fixed upstream in
- *     glossarist/concept-browser#309 — drop this exemption when
- *     package.json bumps to a release that carries it.
  * Marker glyphs (→, ✦, ◆, ❖, …) are held to the 3:1 non-text threshold.
+ * Dataset-colored chips and counts were exempted while the package painted
+ * them unreadably; concept-browser 0.8.12 (glossarist/concept-browser#309)
+ * picks their text by measured contrast, so the exemption is gone.
  *
  * Third-party requests fail the gate, with one allowance: the Cloudflare
  * Web Analytics beacon (static.cloudflareinsights.com), which the zone
@@ -88,8 +87,7 @@ const COLLECT = `(() => {
       const key = cs.color + '|' + JSON.stringify(bg) + '|' + Math.round(size) + '|' + text;
       if (seen.has(key)) continue; seen.add(key);
       out.push({ text, color: cs.color, bg: 'rgb(' + Math.round(bg.r) + ',' + Math.round(bg.g) + ',' + Math.round(bg.b) + ')', size: Math.round(size), cr: Number(cr.toFixed(2)), need,
-        decor: new Set(DECOR).has(text), marker: new Set(MARKERS).has(text), inactive: !!el.closest('[disabled], [aria-disabled="true"]'),
-        datasetColored: /color\\s*:/.test(el.getAttribute('style') || '') });
+        decor: new Set(DECOR).has(text), marker: new Set(MARKERS).has(text), inactive: !!el.closest('[disabled], [aria-disabled="true"]') });
     }
   }
   return out;
@@ -99,7 +97,6 @@ function classify(f) {
   if (f.decor) return 'decor';
   if (f.marker) return 'marker';
   if (f.inactive) return 'inactive';
-  if (f.datasetColored) return 'dataset-color';
   return 'text';
 }
 
@@ -129,11 +126,11 @@ for (const dark of [false, true]) {
     const themeOk = await page.evaluate((d) => document.documentElement.classList.contains('dark') === d, dark);
     if (!themeOk) failures.push(`${label} ${route}: theme class does not match prefers-color-scheme`);
     const found = await page.evaluate(COLLECT);
-    const buckets = { text: [], marker: [], inactive: [], 'dataset-color': [], decor: [] };
+    const buckets = { text: [], marker: [], inactive: [], decor: [] };
     for (const f of found) buckets[classify(f)].push(f);
     for (const f of buckets.text) failures.push(`${label} ${route}: ${f.cr}<${f.need} "${f.text.slice(0, 30)}" ${f.color} on ${f.bg} ${f.size}px`);
     for (const f of buckets.marker.filter((m) => m.cr < 3)) failures.push(`${label} ${route}: marker "${f.text}" below 3:1 (${f.cr}) ${f.color} on ${f.bg}`);
-    console.log(`[${label}] ${route}: ${buckets.text.length} text failures, ${buckets.marker.length} markers, ${buckets.inactive.length} inactive, ${buckets.decor.length} separators, ${buckets['dataset-color'].length} dataset-colored (known gap)`);
+    console.log(`[${label}] ${route}: ${buckets.text.length} text failures, ${buckets.marker.length} markers, ${buckets.inactive.length} inactive, ${buckets.decor.length} separators`);
   }
   if (SHOTS) {
     mkdirSync(SHOTS, { recursive: true });

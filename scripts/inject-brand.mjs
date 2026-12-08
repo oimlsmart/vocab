@@ -16,41 +16,25 @@
  *   3. Injects the brand stylesheet (see below) as the last element of
  *      <head>, after the package stylesheet links, so it wins the cascade.
  *
- * The injected stylesheet has two parts.
- *
- * Part one — workarounds for glossarist/concept-browser defects, fixed
- * upstream in glossarist/concept-browser#308. Drop each rule once a
- * released concept-browser includes that change and package.json bumps
- * to it:
- *   a) Small-viewport overflow. The view containers are flex items of
- *      <main class="flex flex-col">; their `mx-auto` disables cross-axis
- *      stretch, so the browser sizes them to intrinsic min-content —
- *      wider than small viewports and clipped without any scroll.
- *      width:100% restores normal block sizing; max-w-* still caps them.
- *      Two components overflow for their own reasons: the series grid's
- *      420px track minimum, and the concept view-mode toolbar, which
- *      never wraps.
- *   b) Dark-mode accent contrast. applyBranding sets --brand-primary
- *      inline on <html>, which beats the package's `.dark` overrides, so
- *      dark mode renders the light-theme Brand Blue on dark surfaces
- *      (about 1.6:1). The brand's dark-theme stroke (Sky Blue #61b4ff)
- *      serves links/focus and Ocean Blue #017abe the primary buttons;
- *      both pass WCAG AA on the dark surfaces.
- *   c) Brand font slots ignored. Four showcase components hardcode the
- *      package's default faces ('DM Serif Display', 'DM Sans',
- *      'JetBrains Mono') instead of the --font-* slots; the visible ones
- *      are routed back to the slots here.
- *
- * Part two — brand alignment (stays):
- *   d) Muted ink contrast. The package's ink-300 (light 3.2:1, dark
- *      2.9:1) and dark ink-400 (4.0:1) carry labels and counts at
- *      9-12px; they are aligned to AA-compliant navy-slate values. The
- *      package also pins the dark ink utilities as literal !important
- *      colors, so those utilities are pinned to the same values.
- *   e) Accent. The package's decorative gold is not in the OIML SMART
+ * The injected stylesheet is brand alignment; it stays:
+ *   a) Muted ink. The package's ink steps are AA-compliant as of 0.8.12
+ *      but slate-toned; they are aligned to the brand's navy-slate at the
+ *      same AA values. The package also pins the dark ink utilities as
+ *      literal !important colors, so those utilities are pinned to the
+ *      same values here.
+ *   b) Accent. The package's decorative gold is not in the OIML SMART
  *      palette; its variables are mapped to the palette's warm accent
  *      (site-shell tokens.css --accent-3: amber-warm #d97706 and
- *      amber-deep #92400e on light, amber #fbbf24 on dark).
+ *      amber-deep #92400e on light, amber #fbbf24 on dark), and the
+ *      dark-theme primary buttons take Ocean Blue #017abe (branding
+ *      dark_color is theme-independent by design, so dark mode needs its
+ *      own value). The edition-series accent itself is re-accented through
+ *      site-config colors.groupKind, a supported channel.
+ *
+ * Until 0.8.12 the stylesheet also carried workarounds for
+ * glossarist/concept-browser defects (dark-mode accent, small-viewport
+ * overflow, hardcoded faces — glossarist/concept-browser#308 and #309);
+ * 0.8.12 carries those fixes and the workarounds are gone.
  *
  * The base path is read from site-config.yml (basePath).
  *
@@ -71,55 +55,31 @@ const FONT_CSS_HREF = `${basePath}/fonts/fonts.css`;
 
 const FONT_CSS_LINK = `<link rel="stylesheet" href="${FONT_CSS_HREF}">`;
 
-// Part one — glossarist/concept-browser defect workarounds (a, b, c in the
-// header comment; upstream glossarist/concept-browser#308). Drop each rule
-// once a released concept-browser includes that change and the pin bumps.
-const PACKAGE_DEFECT_CSS = `/* interim (package defect a): view containers must stretch, not size to
-   intrinsic min-content — mx-auto on a flex item disables cross-axis stretch */
-main.flex-col > div { width: 100%; }
-.series-grid { grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr)) !important; }
-.concept-view > div:has(> [role="tablist"]) { flex-wrap: wrap; row-gap: 8px; }
-/* interim (package defect b): dark-mode accent must use the brand dark-theme
-   stroke; the runtime inline --brand-primary otherwise beats the .dark block */
-html.dark { --brand-primary: #61b4ff !important; --brand-primary-rgb: 97, 180, 255 !important; --brand-dark: #017abe !important; }
-/* interim (package defect c): showcase components hardcode the package's
-   default faces; route them back to the brand font slots */
-.series-section-title, .series-article-title, .series-title { font-family: var(--font-heading) !important; }
-.series-section-sub, .series-article-meta, .timeline-status,
-.series-meta, .series-compare, .series-concepts, .series-badge { font-family: var(--font-body) !important; }
-.timeline-year, .series-key, .series-year, .series-ref { font-family: var(--font-mono) !important; }`;
-
-// Part two — brand alignment (d, e in the header comment). Stays.
-const BRAND_CSS = `/* brand (d): the package's muted ink steps fail WCAG AA on its own surfaces
-   (ink-300 3.2:1 light, 2.9:1 dark; ink-400 4.0:1 dark). They carry labels and
-   counts at 9-12px, so they take the darkest AA-compliant navy-slate values;
-   the dark utilities are also pinned as literal !important colors upstream.
+// Brand alignment (a, b in the header comment). Stays.
+const BRAND_CSS = `/* brand (a): the package's muted ink steps are AA-compliant as of 0.8.12 but
+   slate-toned; they are aligned to the brand's navy-slate at the same AA
+   values. The dark utilities are pinned as literal !important colors
+   upstream, so the utilities are pinned to the same values here.
    html:root out-ranks the :root blocks of both package stylesheets. */
 html:root { --color-ink-300: #5c6880; }
 html.dark { --color-ink-300: #8d9bb4; --color-ink-400: #9aa3b8; }
 html.dark .text-ink-300 { color: #8d9bb4 !important; }
 html.dark .text-ink-400 { color: #9aa3b8 !important; }
-/* brand (e): the package's decorative gold is not in the OIML SMART palette.
-   Its variables map to the palette's warm accent (tokens.css --accent-3). */
+/* brand (b): the package's decorative gold is not in the OIML SMART palette.
+   Its variables map to the palette's warm accent (tokens.css --accent-3);
+   the edition-series accent itself is re-accented through site-config
+   colors.groupKind. Dark-theme primary buttons take Ocean Blue. */
 html:root { --gold-accent: #d97706; --gold-accent-deep: #92400e; }
 html.dark { --gold-accent: #fbbf24; --gold-accent-deep: #fbbf24; }
-/* the edition-series glyph reads --group-kind-lineage-light in both themes
-   (set inline from the package's colors.json; site-config colors.* is typed
-   upstream but dropped by the build), so the dark value rides on -light */
-html:root { --group-kind-lineage-light: #d97706 !important; --group-kind-lineage-dark: #fbbf24 !important; }
-html.dark { --group-kind-lineage-light: #fbbf24 !important; }
+html.dark { --brand-dark: #017abe !important; }
 .series-section { --hs-gold: #d97706 !important; --hs-gold-deep: #92400e !important; --hs-gold-tint: rgba(217, 119, 6, 0.12) !important; --hs-rule: #ddd2bd !important; --hs-timeline-border: rgba(0, 73, 150, 0.22) !important; }
 html.dark .series-section { --hs-gold: #fbbf24 !important; --hs-gold-deep: #fbbf24 !important; --hs-gold-tint: rgba(251, 191, 36, 0.15) !important; --hs-rule: #1f3357 !important; --hs-timeline-border: rgba(97, 180, 255, 0.24) !important; --hs-ink-mute: #9aa3b8 !important; }
 .series-card { --sc-gold: #d97706 !important; --sc-gold-deep: #92400e !important; --sc-rule: #ddd2bd !important; }
 html.dark .series-card { --sc-gold: #fbbf24 !important; --sc-gold-deep: #fbbf24 !important; --sc-rule: #1f3357 !important; }
-.timeline-mark { color: #001e41 !important; }
-.badge[style*="184, 147, 90"] { background: rgba(217, 119, 6, 0.14) !important; color: #92400e !important; border-color: rgba(217, 119, 6, 0.40) !important; }
-html.dark .badge[style*="184, 147, 90"] { background: rgba(251, 191, 36, 0.14) !important; color: #fbbf24 !important; border-color: rgba(251, 191, 36, 0.40) !important; }`;
-
-const BRAND_CSS_ALL = `${PACKAGE_DEFECT_CSS}\n${BRAND_CSS}`;
+.timeline-mark { color: #001e41 !important; }`;
 
 const BRAND_BLOCK =
-  `${FONT_CSS_LINK}\n    <style data-oiml-brand>\n${BRAND_CSS_ALL}\n    </style>`;
+  `${FONT_CSS_LINK}\n    <style data-oiml-brand>\n${BRAND_CSS}\n    </style>`;
 
 const GOOGLE_FONT_TAG =
   /<link[^>]*https:\/\/fonts\.(gstatic|googleapis)\.com[^>]*>|<noscript><link[^>]*https:\/\/fonts\.googleapis\.com[^>]*><\/noscript>/g;

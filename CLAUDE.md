@@ -41,9 +41,9 @@ The browser carries the OIML SMART identity: palette and marks from
 `~/src/oimlsmart/branding` (read its `BRANDING.txt` before touching
 styling), type stack from `site-shell/src/styles/tokens.css`, fonts
 self-hosted from `fonts/` — never a font CDN, never `source: google`.
-The brand stylesheet and its package-defect workarounds live in
-`scripts/inject-brand.mjs`; the rules to drop after a concept-browser
-release are marked `interim`. The gate is `scripts/audit_brand.mjs`
+The brand stylesheet lives in `scripts/inject-brand.mjs` — since the
+0.8.12 pin it is brand alignment only (the package carries the fixes that
+used to be worked around here). The gate is `scripts/audit_brand.mjs`
 (WCAG AA contrast in both themes, focus, 390px, third-party requests).
 Rationale, the stated dataset-color gap and the production tracker
 exception: `docs/spec/architecture.md`, "Branding and accessibility".
