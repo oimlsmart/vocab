@@ -4,7 +4,7 @@
  * Brand and accessibility audit for a served /vocab/ build or the live
  * site. The gate for the branding work in docs/spec/goal.md: WCAG AA
  * contrast, visible focus, no horizontal overflow at 390px, and no
- * external (CDN) requests.
+ * external requests other than the zone's analytics beacon.
  *
  * Usage:
  *   node docs/presentations/2026-12-viml-register/preview-proxy.mjs dist 8899 &
@@ -24,6 +24,12 @@
  *     from site-config dataset colors. Known gap — the package must pick
  *     theme-aware text for them (see docs/spec/architecture.md).
  * Marker glyphs (→, ✦, ◆, ❖, …) are held to the 3:1 non-text threshold.
+ *
+ * Third-party requests fail the gate, with one allowance: the Cloudflare
+ * Web Analytics beacon (static.cloudflareinsights.com), which the zone
+ * injects at the edge into every HTML response. Analytics is permitted
+ * by owner direction (2026-12-08); the beacon is reported, not counted.
+ * Nothing in the build may reference it — it is not in any repository.
  */
 
 import { mkdirSync } from 'node:fs';
@@ -46,6 +52,8 @@ const SHOTS = process.argv[3]; // optional directory for light/dark/390 screensh
 
 const ROUTES = ['/', '/dataset/viml-2022/concept/1.01', '/about'];
 const ROUTES_390 = [...ROUTES, '/ask', '/sparql', '/entities?register=vim-2012', '/conformance', '/search', '/dataset/vim-2012', '/agents'];
+// Injected by the zone at the edge, not by the build (see the header).
+const ANALYTICS_HOSTS = new Set(['static.cloudflareinsights.com']);
 const DECOR = new Set(['/', '|', '·', '•']); // separators: pure decoration, WCAG-exempt
 const MARKERS = new Set(['→', '⟶', '✦', '◆', '❖', '▾', '▸']); // glyph markers: non-text, need 3:1
 
@@ -95,7 +103,14 @@ function classify(f) {
 }
 
 const external = new Set();
-const watch = (page) => page.on('request', (r) => { try { if (new URL(r.url()).origin !== origin) external.add(r.url()); } catch { /* ignore */ } });
+const analytics = new Set();
+const watch = (page) => page.on('request', (r) => {
+  try {
+    const u = new URL(r.url());
+    if (u.origin === origin) return;
+    (ANALYTICS_HOSTS.has(u.hostname) ? analytics : external).add(`${u.origin}${u.pathname}`);
+  } catch { /* ignore */ }
+});
 
 const browser = await (await loadChromium()).launch();
 const failures = [];
@@ -171,6 +186,7 @@ await browser.close();
 
 if (external.size) failures.push(`external requests: ${[...external].join(', ')}`);
 console.log(`external requests: ${external.size ? [...external].join(', ') : 'none'}`);
+console.log(`analytics beacons (allowed, edge-injected): ${analytics.size ? [...analytics].join(', ') : 'none'}`);
 
 if (failures.length) {
   console.error('\nAUDIT FAILED:');

@@ -51,7 +51,9 @@ verifiable (W3C-verifiable credentials per entry).
 - The site is not an editor for source documents; dataset editing only.
 - No filings or communication to third parties from here — the owner decides
   any external contact.
-- No trackers and no external CDNs on the public pages.
+- No trackers and no external CDNs on the public pages. The one exception
+  is analytics: the Cloudflare Web Analytics beacon the zone injects at the
+  edge is permitted (owner direction 2026-12-08).
 
 ## Definition of done for branding/UX work
 

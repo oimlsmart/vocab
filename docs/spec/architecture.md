@@ -134,11 +134,12 @@ theme-aware, luminance-aware text in the package, or a dataset color ramp
 compressed into an AA range in `site-config.yml` (which trades away the
 "older editions are lighter" cue). Owner decision.
 
-**No trackers, no external CDNs.** The build emits no third-party request.
-Production, however, is served with the Cloudflare Web Analytics beacon
-(`static.cloudflareinsights.com`) injected at the edge into `/vocab/` pages
-and the root front door — a zone setting, owner-lane (see below), and a
-standing exception to this principle until it is switched off.
+**No trackers, no external CDNs — one exception.** The build emits no
+third-party request. Production is served with the Cloudflare Web Analytics
+beacon (`static.cloudflareinsights.com`) injected at the edge into `/vocab/`
+pages and the root front door. It is a zone setting rather than anything in a
+repository, and analytics is permitted by owner direction (2026-12-08); the
+brand audit allows that host and nothing else.
 
 ## Verification gates — never claim done without them
 
@@ -148,9 +149,10 @@ standing exception to this principle until it is switched off.
   8899`) and run `node scripts/audit_brand.mjs http://localhost:8899/vocab`.
   It measures WCAG AA contrast in both color schemes, visible focus,
   horizontal overflow at 390px across the person-facing routes, and
-  third-party requests; it exits non-zero on any failure outside the
-  exemption classes stated in its header (separators, inactive controls,
-  the dataset-colored gap above). It also runs against production.
+  third-party requests (the zone's analytics beacon is reported, not
+  counted); it exits non-zero on any failure outside the exemption classes
+  stated in its header (separators, inactive controls, the dataset-colored
+  gap above). It also runs against production.
 - glossarist-server: `npm test` + `npx tsc --noEmit`; the golden suite
   (`scripts/golden.mjs`, 46 cases) against **production and the dev origin**
   (run the dev origin with the **prod config**: `wrangler dev --remote`;
@@ -167,7 +169,4 @@ standing exception to this principle until it is switched off.
 The `www.oimlsmart.org → vocab` redirect
 (oimlsmart/oimlsmart.github.io#157), the `w3id.org` permalink
 (glossarist-server#35), vocabulary-text licensing, zone/DNS changes,
-production item-class flags, release version numbers, and the Cloudflare
-Web Analytics beacon auto-injection on `vocab.oimlsmart.org` (contradicts
-the no-tracker principle; switched off in the zone's Web Analytics
-settings, not in any repository).
+production item-class flags, and release version numbers.
