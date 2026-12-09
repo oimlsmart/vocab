@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Build the VIML register presentation (HTML, then PDF via build.sh).
 
-Every figure, answer and result on the slides is read from files captured
-from the production register on the day of the build (see capture.sh) —
-nothing is typed in by hand.
+Every figure, answer and result on the slides is read from the service's own
+responses, collected by capture.sh on the day of the build; nothing is typed
+in by hand.
 """
 import base64
 import html
@@ -163,11 +163,11 @@ table.tight { font-size: 14px; }
 """
 
 
-def shot_img(name):
-    """A live screenshot of the person-readable site, embedded so the HTML and the PDF are self-contained."""
+def shot_img(name, alt):
+    """A screenshot of the person-readable site, embedded so the HTML and the PDF are self-contained."""
     with open(os.path.join(CAP, "shots", name + ".png"), "rb") as f:
         data = base64.b64encode(f.read()).decode("ascii")
-    return ('<img alt="' + name + ' page, captured live" src="data:image/png;base64,' + data + '" '
+    return ('<img alt="' + esc(alt) + '" src="data:image/png;base64,' + data + '" '
             'style="width:800px;height:520px;object-fit:cover;object-position:top left;border-radius:10px;border:1px solid rgba(159,179,200,.28);display:block">')
 
 
@@ -245,28 +245,28 @@ calib_count = len(calib)
 # 1 — title
 slide(
     '<div class="kicker">OIML · BIML — ' + esc(golden["date"]) + "</div>"
-    '<h1>The VIML register is live:<br>a terminology register you can<br><span class="sky">query, cite, ask, and verify</span></h1>'
-    '<p class="lead">The International Vocabulary of Metrology in Law (VIML) and the VIM, published as a machine-readable register: '
-    "dereferenceable entries, edition lineage, SPARQL, MCP for AI agents, cited answers to natural-language questions, "
-    "and cryptographically verifiable credentials — running today.</p>"
+    '<h1>The VIML register:<br>a terminology register you can<br><span class="sky">query, cite, ask, and verify</span></h1>'
+    '<p class="lead">The International Vocabulary of Legal Metrology (VIML) and the International Vocabulary of Metrology (VIM), '
+    "published as a machine-readable register: dereferenceable entries, edition lineage, SPARQL, MCP for AI agents, cited answers to "
+    "natural-language questions, and cryptographically verifiable credentials. The service runs at vocab.oimlsmart.org.</p>"
     '<div class="numbers">'
     '<div class="num"><b>' + str(len(registers)) + "</b><span>registers served</span></div>"
     '<div class="num"><b>' + format(total_entries, ",") + "</b><span>entries</span></div>"
     '<div class="num"><b>' + str(len(langs)) + "</b><span>languages</span></div>"
     '<div class="num"><b>' + str(len(tools)) + "</b><span>MCP tools for agents</span></div></div>"
-    '<p class="small">Everything on these slides was returned by the production service on ' + esc(golden["date"]) + "; the capture files ship with this deck.</p>"
+    '<p class="small">The responses on these slides are those of the production service on ' + esc(golden["date"]) + "; the response files accompany this deck.</p>"
     + foot(1, "vocab.oimlsmart.org"), "title-slide")
 
 # 2 — what live means
 slide(
-    "<h2>What \"live\" means here</h2>"
+    "<h2>What the service provides</h2>"
     '<div class="cols"><div class="col"><h3>One register engine, many vocabularies</h3><ul>'
     "<li><b>VIML</b> (1968, 2000, 2013, 2022) and <b>VIM</b> (1984–2012) alongside OIML recommendations, the SI units and quantities, and the CIE lighting vocabulary — "
     + str(len(registers)) + " registers in one service.</li>"
     "<li>Every entry has a permanent web address that returns JSON, JSON-LD, Turtle, TBX or CSV.</li>"
-    '<li>Editions are linked: <span class="accent">' + format(lineage_total, ",") + " modeled supersession edges</span> (VIM: 675, CIE: 2,614).</li>"
+    '<li>Editions are linked: <span class="accent">supersession is modeled in the datasets</span> and served as lineage data for the VIM and CIE series.</li>'
     '</ul></div><div class="col"><h3>Built for machines and for people</h3><ul>'
-    "<li><b>SPARQL</b> over the full model: 432,000 triples, every language.</li>"
+    "<li><b>SPARQL</b> over the register's model, every language.</li>"
     "<li><b>MCP</b>: the standard protocol AI agents use — " + str(len(tools)) + " tools.</li>"
     "<li><b>Ask the register</b>: answers grounded in entries, with citations.</li>"
     "<li><b>Verifiable credentials</b>: anyone can check that an entry or a role holder was signed by the register.</li>"
@@ -275,7 +275,7 @@ slide(
 # 3 — dereferenceable entries
 slide(
     "<h2>Every entry is a record with a web address</h2>"
-    '<p class="lead">No login, no scraping. One identifier, negotiated by content type.</p>'
+    '<p class="lead">The service requires no login, and no scraping is needed: one identifier, negotiated by content type.</p>'
     + code(CURL_ENTRY, 900)
     + "<h3>One base, lossless bulk</h3><ul>"
     '<li><b>One canonical base.</b> Every identifier, the sitemap and every <span class="sky">/id/</span> redirect resolve on <span class="sky">vocab.oimlsmart.org</span> — site, data and API share one identity.</li>'
@@ -314,7 +314,7 @@ slide(
     + "<table><tr><th>Lang</th><th>Term</th><th>Definition (opening)</th></tr>" + legal_rows + "</table></div>"
     '<div class="col"><h3>Across editions and tenants</h3>' + code(Q_CALIB, 420)
     + '<p class="small">Returns the VIML 2013 and 2022 entries in one result (' + str(calib_count) + " rows); the same query over <span class=\"sky\">cie-</span> or <span class=\"sky\">oiml-</span> crosses tenants.</p>"
-    "<h3>Honest limits</h3>"
+    "<h3>Limits</h3>"
     'A read-only SPARQL 1.1 subset: no <span class="warn">FROM NAMED</span>; a query has a time limit and a solution ceiling — '
     "a whole-store scan is refused with a problem report, not a timeout.</div></div>" + foot(6, "vocab.oimlsmart.org/sparql"))
 
@@ -322,11 +322,11 @@ slide(
 slide(
     "<h2>For AI agents: the Model Context Protocol</h2>"
     'Any MCP client (Claude, a coding agent, your own tool) connects to <span class="sky">https://vocab.oimlsmart.org/mcp</span> '
-    "and gets these tools — the register becomes a source agents consult instead of guess from."
+    "and gets these tools — so the register becomes a source an agent consults rather than a model guessing from memory."
     '<div style="margin:10px 0 16px">' + tag_html + "</div>"
     '<div class="cols"><div class="col"><h3>tools/call — get_lineage</h3>' + code(lineage_mcp, 520) + "</div>"
     '<div class="col"><h3>tools/call — search_concepts_semantic</h3>' + code(semantic_rows, 420)
-    + '<p class="small">Meaning in, term out: "instrument that shows the value of a quantity" → <i>displaying (measuring) instrument</i>, across editions.</p></div></div>'
+    + '<p class="small">A description in plain words returns the term: "instrument that shows the value of a quantity" → <i>displaying (measuring) instrument</i>, across editions.</p></div></div>'
     + foot(7, "vocab.oimlsmart.org/mcp · protocol 2026-07-28 / 2025-06-18"))
 
 # 8 — ask
@@ -341,14 +341,14 @@ slide(
     '<p class="small">Answered in French, citing the French entries.</p></div>'
     '<div class="col"><h3>"What is the capital of Australia?"</h3>'
     '<p class="warn">“' + esc(ask["refusal"]["answer"][:230]) + "…”</p>"
-    '<p class="small">No entry, no answer. The model never sees anything but register entries, and a question with no match returns no generated text at all.</p>'
+    '<p class="small">When no entry matches, the service returns no generated text: the model sees nothing but register entries.</p>'
     "<h3>Guardrails</h3><ul class=\"small\"><li>one retrieval, at most one generation per question</li><li>a daily budget; retrieval-only mode never charges it</li>"
     'available through the API and as the MCP tool <span class="sky">ask_register</span></li></ul></div></div>'
     + foot(8, "vocab.oimlsmart.org/v1/ask"))
 
 # 9 — credentials
 slide(
-    "<h2>Trust you can check: verifiable credentials</h2>"
+    "<h2>Verifiable credentials</h2>"
     '<div class="cols" style="gap:28px"><div class="col" style="flex:1.4"><h3>The credential for VIML 2022 entry 1.01</h3>' + code(credential_text, 1200)
     + '<p class="small">Signed by the register over canonical JSON (Ed25519 data-integrity proof). The subject is only what the register itself states: designations, status, a content hash, the build it came from.</p></div>'
     '<div class="col"><h3>Anyone can verify — anonymously</h3>' + code(VERIFY_CURL + json.dumps(verify_summary, indent=1), 560)
@@ -359,8 +359,8 @@ slide(
 
 # 10 — recognized entities
 slide(
-    "<h2>Recognized entities: who the register says is who</h2>"
-    "Read from the VIM register's own published procedure configuration — nothing invented — and each recognized with a credential."
+    "<h2>Recognized entities</h2>"
+    "Read from the VIM register's own published procedure configuration, and each recognized with a credential."
     "<table class=\"tight\"><tr><th>Entity</th><th>Kind</th><th>Recognized as</th><th style=\"text-align:right\">Credentials</th><th style=\"text-align:right\">Last verification</th></tr>" + entity_rows + "</table>"
     '<div class="cols"><div class="col"><h3>MCP: resolve_entity "JCGM"</h3>' + code(entity_shown, 300) + "</div>"
     '<div class="col"><h3>Third-party attestations</h3>'
@@ -374,7 +374,7 @@ slide(
     '<div class="cols"><div class="col"><h3>Roles declared by the register owner</h3>'
     "<table><tr><th>Role</th><th>Held by</th></tr><tr><td>Register owner</td><td>OIML/BIML</td></tr><tr><td>Register manager</td><td>OIML Technical Secretariat</td></tr>"
     "<tr><td>Control body</td><td>JCGM WG 2 control body</td></tr><tr><td>Proposer</td><td>WG member</td></tr><tr><td>System manager</td><td>Ribose (glossarist-server)</td></tr></table>"
-    'The procedure is a validated configuration (FERIN machine profile) at <span class="sky">/v1/registers/vim-2012/workflow</span> — changing who may accept a change is a reviewed configuration change, not a phone call.</p>'
+    'The procedure is a validated configuration (FERIN machine profile) at <span class="sky">/v1/registers/vim-2012/workflow</span>; changing who may accept a change is a reviewed configuration change.</p>'
     '</div><div class="col"><h3>Change path</h3>'
     '<div class="flow"><div class="step">proposal</div><div class="arr">→</div><div class="step">review</div><div class="arr">→</div><div class="step">accept</div><div class="arr">→</div><div class="step">merged (PR)</div><div class="arr">→</div><div class="step">new build</div></div>'
     "<ul><li>Proposals carry an append-only event log; acceptance fires a merge into the dataset repository; the service rebuilds and switches builds atomically.</li>"
@@ -384,53 +384,52 @@ slide(
 
 # 12 — quality gates
 slide(
-    '<h2>What we check before we say "live"</h2>'
+    "<h2>The checks a release passes</h2>"
     '<div class="cols"><div class="col"><h3>Golden suite — ' + esc(golden["summary"]) + "</h3>"
     "Every deploy runs a suite of real requests against both origins: API reads, search (keyword, semantic, cross-lingual), exports for all "
-    + str(len(registers)) + " registers, SPARQL, MCP, lineage, citations, the static site, sitemap origin — and now <span class=\"sky\">ask</span>, <span class=\"sky\">keys</span>, <span class=\"sky\">entities</span> and <span class=\"sky\">credential verification</span>.</p>"
+    + str(len(registers)) + " registers, SPARQL, MCP, lineage, citations, the static site, sitemap origin, <span class=\"sky\">ask</span>, <span class=\"sky\">keys</span>, <span class=\"sky\">entities</span> and <span class=\"sky\">credential verification</span>.</p>"
     + code(golden["tail"], 300)
-    + "<h3>Data gates</h3><ul><li>SHACL shapes are published and validated at ingest; the result is recorded per build.</li><li>Re-ingesting is idempotent (verified live); duplicate rows and misfiled classes have been caught and fixed by these checks.</li></ul></div>"
-    '<div class="col"><h3>Honest reporting</h3><ul>'
+    + "<h3>Data gates</h3><ul><li>SHACL shapes are published and validated at ingest; the result is recorded per build.</li><li>Re-ingesting is idempotent; duplicate rows and misfiled classes have been caught and fixed by these checks.</li></ul></div>"
+    '<div class="col"><h3>When the service cannot answer</h3><ul>'
     "<li><b>Empty means empty.</b> Lineage is reported only where a dataset models it; the coverage figure is computed over the whole database.</li>"
-    "<li><b>Unavailable means unavailable.</b> A missing key, an unreachable issuer, a spent budget each return a Problem Details document saying which.</li>"
-    "<li>The evidence log records each claim with the URL that proves it — and the mistakes made along the way.</li></ul></div></div>"
+    "<li><b>Unavailable means unavailable.</b> A missing key, an unreachable issuer or a spent budget each return a Problem Details document saying which.</li>"
+    "<li>The evidence log records each claim with the URL that proves it, including corrections made along the way.</li></ul></div></div>"
     + foot(12, "vocab.oimlsmart.org/conformance"))
 
 # 13 — limits
 slide(
     '<h2>What this is not (yet)</h2>'
     '<div class="cols"><div class="col"><ul>'
-    "<li><b>Semantic search is over terms, not definitions.</b> \"Ask\" grounds in definitions; plain semantic search embeds designations.</li>"
     '<li><b>Revocation status lists are not fetched.</b> A credential that points at one reports <span class="warn">unresolvable</span> until the issuer\'s list is reachable.</li>'
     "<li><b>Post-quantum signing awaits the runtime.</b> ML-DSA is implemented and tested; the edge does not expose it yet.</li>"
-    "<li><b>SPARQL is a subset.</b> No named graphs; no whole-store scans.</li></ul></div>"
+    "<li><b>SPARQL is a subset.</b> No named graphs; no whole-store scans. GRAPH and FROM NAMED are not implemented, and a query whose intermediate result exceeds the solution ceiling is refused with a report saying so.</li></ul></div>"
     '<div class="col"><ul><li><b>Entity shapes are not yet vendored.</b> Recognized entities have pages, an API and verification; their SHACL shapes and the <span class="sky">re:</span> module are pending in concept-model.</li>'
     "<li><b>Some content is thinner than the model.</b> VIM entries carry no bibliographic citations in the current dataset; the SI registers carry no modeled supersession.</li>"
-    "<li><b>First requests are slow.</b> A cold SPARQL instance builds its index (~4 s); an answer takes ~4 s.</li>"
+    "<li><b>First requests are slow.</b> A cold SPARQL instance builds its index on first use, and a generated answer takes several seconds.</li>"
     "<li><b>Operational owner gates remain.</b> Editorial publishing and review-sweep email need the owner's secrets; the www → vocab redirect rule and the w3id permalink need the owner's accounts.</li></ul></div></div>"
-    '<p class="lead" style="margin-top:12px">Each of these is a known, stated gap with an owner — none is a silent failure.</p>'
-    + foot(13, "Honest limits, as of " + golden["date"]))
+    '<p class="lead" style="margin-top:12px">Each of these is a known, stated gap with an owner; none is a silent failure.</p>'
+    + foot(13, "Limits, as of " + golden["date"]))
 
 # 14 — the front door
 slide(
     "<h2>The front door teaches</h2>"
-    '<div class="cols" style="gap:28px;align-items:flex-start"><div style="flex-shrink:0">' + shot_img("root") + "</div>"
-    '<div class="side" style="width:308px;flex-shrink:0"><p>The bare domain is a person-readable home for the whole service, rendered live by the serving worker — no client JS.</p><ul>'
-    "<li><b>How to use this site</b> — seven worked tasks, each with a live link.</li>"
-    "<li><b>The registers</b> — grouped by series, live counts, direct downloads.</li>"
+    '<div class="cols" style="gap:28px;align-items:flex-start"><div style="flex-shrink:0">' + shot_img("root", "The front door page.") + "</div>"
+    '<div class="side" style="width:308px;flex-shrink:0"><p>The bare domain is a person-readable home for the whole service, rendered by the serving worker; it needs no client JavaScript.</p><ul>'
+    "<li><b>How to use this site</b> — seven worked tasks, each linking into the browser.</li>"
+    "<li><b>The registers</b> — grouped by series, with concept counts and direct downloads.</li>"
     "<li><b>Tools</b> — browser, ontology, SHACL, API, SPARQL, agents, trust.</li>"
     "<li><b>The question box</b> — hands over to Ask with the question prefilled.</li></ul></div></div>"
     + foot(14, "vocab.oimlsmart.org"))
 
-# 15 — the site is the demo (the landing page, captured)
+# 15 — the site itself
 slide(
-    "<h2>The site is the demo — every claim is a click</h2>"
-    '<div class="cols" style="gap:28px;align-items:flex-start"><div style="flex-shrink:0">' + shot_img("home") + "</div>"
-    '<div class="side" style="width:308px;flex-shrink:0"><p>The landing page, captured live: the register’s own question box sits in the hero, and what it can do follows directly under it — seen without scrolling on a laptop.</p><ul>'
+    "<h2>Every claim has a page</h2>"
+    '<div class="cols" style="gap:28px;align-items:flex-start"><div style="flex-shrink:0">' + shot_img("home", "The browser landing page.") + "</div>"
+    '<div class="side" style="width:308px;flex-shrink:0"><p>On the landing page, the register’s own question box sits in the hero, and what the browser can do follows directly beneath it, within one screen on a laptop.</p><ul>'
     "<li><b>Ask</b> — retrieval first, a budgeted cited answer second, an honest no otherwise.</li>"
     "<li><b>SPARQL</b> — the three queries above, runnable.</li>"
     "<li><b>Entities</b> — who the procedure names, with roles; verify on the page.</li>"
-    "<li><b>Agents</b> — the MCP endpoint, its tool list fetched live.</li>"
+    "<li><b>Agents</b> — the MCP endpoint and its tool list, read from the endpoint.</li>"
     "<li><b>Conformance</b> — every claim with its evidence.</li></ul>"
     '<p class="small" style="margin-top:8px"><span class="sky">Demo path:</span> Home → Ask (answer, ~4 s) → SPARQL → Entities → Verify → Conformance.</p>'
     '<p class="small">' + esc(showcase["tail"]) + "</p></div></div>"
@@ -439,8 +438,8 @@ slide(
 # 16 — ask
 slide(
     "<h2>Ask, and read where the answer comes from</h2>"
-    '<div class="cols" style="gap:28px;align-items:flex-start"><div style="flex-shrink:0">' + shot_img("ask") + "</div>"
-    + side("Captured live. The question was typed on the landing page; retrieval ran at once, and the answer was generated only from the entries cited under it.",
+    '<div class="cols" style="gap:28px;align-items:flex-start"><div style="flex-shrink:0">' + shot_img("ask", "An answered question in the browser.") + "</div>"
+    + side("The question was typed on the landing page; retrieval ran at once, and the answer was generated only from the entries cited under it.",
            ["A question with no matching entry is refused, not answered.",
             "One retrieval, at most one answer; a daily budget; retrieval never charges it.",
             "The same through the API and as the MCP tool <span class='sky'>ask_register</span>."],
@@ -450,8 +449,8 @@ slide(
 # 17 — verify
 slide(
     "<h2>Any entry can be checked — by anyone</h2>"
-    '<div class="cols" style="gap:28px;align-items:flex-start"><div style="flex-shrink:0">' + shot_img("verify") + "</div>"
-    + side("Captured live on VIML 2022 entry 1.01: “Check credentials” asks the register's anonymous verification read model.",
+    '<div class="cols" style="gap:28px;align-items:flex-start"><div style="flex-shrink:0">' + shot_img("verify", "Entry verification in the browser.") + "</div>"
+    + side("On VIML 2022 entry 1.01, “Check credentials” asks the register's anonymous verification read model.",
            ["281 credentials across VIML 2022 and VIM 2012; 281 verified.",
             "Tampering → <span class='warn'>invalid</span>; past validity → <span class='warn'>stale</span>; an unreachable issuer → <span class='warn'>unresolvable</span>. Never a silent pass.",
             "Ed25519 today; ML-DSA (post-quantum) is implemented and tested, awaiting the runtime."],
@@ -461,8 +460,8 @@ slide(
 # 18 — entities
 slide(
     "<h2>Who the register says is who</h2>"
-    '<div class="cols" style="gap:28px;align-items:flex-start"><div style="flex-shrink:0">' + shot_img("entities") + "</div>"
-    + side("Captured live: the organizations the VIM's published procedure names, with the roles it assigns them.",
+    '<div class="cols" style="gap:28px;align-items:flex-start"><div style="flex-shrink:0">' + shot_img("entities", "The recognized entities page.") + "</div>"
+    + side("The organizations the VIM's published procedure names, with the roles it assigns them.",
            ["Read from the register's own procedure configuration — nothing invented.",
             "Each carries a recognition credential; verify it anonymously on the page.",
             "Third-party attestations are recorded verbatim with provenance; the register never vouches for them."],
@@ -472,8 +471,8 @@ slide(
 # 19 — conformance
 slide(
     "<h2>Every claim, with its evidence</h2>"
-    '<div class="cols" style="gap:28px;align-items:flex-start"><div style="flex-shrink:0">' + shot_img("conformance") + "</div>"
-    + side("Captured live: the register's own claim sheet, rendered from GET /conformance.",
+    '<div class="cols" style="gap:28px;align-items:flex-start"><div style="flex-shrink:0">' + shot_img("conformance", "The conformance sheet.") + "</div>"
+    + side("The register's own claim sheet, rendered from GET /conformance.",
            ["Each class states pass or partial, and links to what proves it.",
             "Lineage is reported <span class='warn'>partial</span> — coverage 0.29 — because the datasets model it only partly.",
             "The page cannot claim anything the service does not report."],
@@ -492,10 +491,10 @@ slide(
     '<tr><td>Verify</td><td><span class="sky">POST https://vocab.oimlsmart.org/v1/registers/viml-2022/verify</span> ' + esc(VERIFY_BODY) + "</td></tr>"
     '<tr><td>Keys</td><td><span class="sky">https://vocab.oimlsmart.org/v1/keys</span></td></tr>'
     "<tr><td>Evidence</td><td>glossarist/glossarist-server · docs/EVIDENCE.md</td></tr></table>"
-    '<p class="small" style="margin-top:18px">Captured from the production service on ' + esc(golden["date"]) + ". Capture files and the build script are in this folder: re-run to regenerate.</p>"
+    '<p class="small" style="margin-top:18px">The responses on these slides are from the production service on ' + esc(golden["date"]) + "; the response files and the build script are in this folder.</p>"
     + foot(20, "OIML · BIML"))
 
-doc = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>The VIML register is live</title>'
+doc = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>The VIML register</title>'
        '<meta name="viewport" content="width=1280"><style>' + CSS + "</style></head><body>" + "".join(S) + "</body></html>")
 with open(OUT, "w", encoding="utf-8") as f:
     f.write(doc)
