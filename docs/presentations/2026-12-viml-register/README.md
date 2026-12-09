@@ -6,23 +6,23 @@ AI agents, cited natural-language answers, and cryptographically verifiable
 credentials. It presents the service as it is today; it makes no proposal,
 announcement, or ask of any external body.
 
-**Every figure, answer and result is captured live** from the production
-register by `capture.sh` and embedded by `build_deck.py`; nothing on the
+**Every figure, answer and result is read from the service's own responses**,
+collected by `capture.sh` and embedded by `build_deck.py`; nothing on the
 slides is typed in. Re-run `./build.sh` to regenerate (HTML and PDF); the
 render step fails if a slide overflows its page.
 
 - `deck.html` / `deck.pdf` — the deck (generated; committed so it can be
   linked directly)
-- `capture/` — the live responses the slides are built from
+- `capture/` — the service's responses the slides are built from
 - `capture.sh` → `build_deck.py` → `render.mjs` — the build
-- `showcase-smoke.mjs` — a real browser against the live site: home strip,
+- `showcase-smoke.mjs` — a real browser against the site: home strip,
   ask (retrieval, answer, grounded refusal), SPARQL rows, entities +
   anonymous verification, live MCP tool list, conformance, concept
   verification, edition diff (13 checks; its result is printed on the
   "site is the demo" slide)
 - `preview-proxy.mjs` — serve a built dist locally with the API proxied to
   production (optional mount argument), to smoke a build before switching
-- `capture-shots.mjs` — the person-readable site as it looks: six live
+- `capture-shots.mjs` — the person-readable site as it looks: six
   screenshots (root front door, landing page with the question box, an
   answered question, a verified entry, the recognized entities, the
   conformance sheet), 800×520 at 2x, embedded in the closing slides
