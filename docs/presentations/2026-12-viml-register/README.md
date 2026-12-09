@@ -1,6 +1,6 @@
 # The vocabulary systems — presentation deck
 
-A nineteen-slide deck presenting the OIML vocabulary systems at
+A twenty-slide deck presenting the OIML vocabulary systems at
 `vocab.oimlsmart.org` — the registers, the edition lineage, SPARQL, MCP for
 AI agents, cited natural-language answers, and cryptographically verifiable
 credentials. It presents the service as it is today; it makes no proposal,
@@ -22,7 +22,7 @@ render step fails if a slide overflows its page.
   "site is the demo" slide)
 - `preview-proxy.mjs` — serve a built dist locally with the API proxied to
   production (optional mount argument), to smoke a build before switching
-- `capture-shots.mjs` — the person-readable site as it looks: five live
+- `capture-shots.mjs` — the person-readable site as it looks: six live
   screenshots (root front door, landing page with the question box, an
   answered question, a verified entry, the recognized entities, the
   conformance sheet), 800×520 at 2x, embedded in the closing slides
