@@ -65,8 +65,10 @@ treat it as a static mirror, not the production path.
 ## Machine surfaces (read-only unless stated)
 
 - **REST `/v1/*`** — described by OpenAPI 3.1 at `/openapi.json`: registers,
-  concepts, diacritic-insensitive search, relations, lineage, editions,
-  sources, per-register exports (`jsonld`, `turtle`, `csv`, `gcr`).
+  concepts, diacritic-insensitive search, semantic search grounded in each
+  entry's designation and definition (a `register` metadata filter, backed by
+  a Vectorize metadata index), relations, lineage, editions, sources,
+  per-register exports (`jsonld`, `turtle`, `csv`, `gcr`).
 - **SPARQL `/sparql`** — a read-only 1.1 subset, cost-limited; SELECT/ASK
   return SPARQL-JSON, CONSTRUCT returns Turtle; human console at
   `/vocab/sparql`.
@@ -154,7 +156,8 @@ brand audit allows that host and nothing else.
   stated in its header (separator glyphs, inactive controls). It also runs
   against production.
 - glossarist-server: `npm test` + `npx tsc --noEmit`; the golden suite
-  (`scripts/golden.mjs`, 46 cases) against **production and the dev origin**
+  (`scripts/golden.mjs`, 47 cases — including the semantic register filter)
+  against **production and the dev origin**
   (run the dev origin with the **prod config**: `wrangler dev --remote`;
   with the staging config 44/46 is expected — the staging D1 lacks the
   credential fixtures; see EVIDENCE 2026-12-06).
