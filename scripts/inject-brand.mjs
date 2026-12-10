@@ -76,7 +76,14 @@ html.dark { --brand-dark: #017abe !important; }
 html.dark .series-section { --hs-gold: #fbbf24 !important; --hs-gold-deep: #fbbf24 !important; --hs-gold-tint: rgba(251, 191, 36, 0.15) !important; --hs-rule: #1f3357 !important; --hs-timeline-border: rgba(97, 180, 255, 0.24) !important; --hs-ink-mute: #9aa3b8 !important; }
 .series-card { --sc-gold: #d97706 !important; --sc-gold-deep: #92400e !important; --sc-rule: #ddd2bd !important; }
 html.dark .series-card { --sc-gold: #fbbf24 !important; --sc-gold-deep: #fbbf24 !important; --sc-rule: #1f3357 !important; }
-.timeline-mark { color: #001e41 !important; }`;
+.timeline-mark { color: #001e41 !important; }
+/* brand (c): temporary 390px-overflow workaround for the package header —
+   Linux font metrics render the Tools/language buttons ~4px wider than the
+   fixed row can hold, pushing the theme toggle past the viewport. Tighten
+   the header row's gaps below sm. REMOVE when the vocab pin bumps to a
+   concept-browser release carrying the header gap fix (glossarist/
+   concept-browser header-gap PR). */
+@media (max-width: 639px) { header > div.h-14 { gap: 8px; } }`;
 
 const BRAND_BLOCK =
   `${FONT_CSS_LINK}\n    <style data-oiml-brand>\n${BRAND_CSS}\n    </style>`;
