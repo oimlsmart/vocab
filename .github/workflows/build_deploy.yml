@@ -48,6 +48,17 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Install the audit browser
+        run: |
+          npm install --include=dev --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Brand and accessibility audit
+        run: |
+          node docs/presentations/2026-12-viml-register/preview-proxy.mjs dist 8899 &
+          for i in $(seq 1 20); do curl -sf -o /dev/null http://localhost:8899/vocab/ && break; sleep 0.5; done
+          node scripts/audit_brand.mjs http://localhost:8899/vocab
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

@@ -14,5 +14,8 @@
   },
   "overrides": {
     "sharp": "^0.35.0"
+  },
+  "devDependencies": {
+    "playwright": "^1.65.2"
   }
 }
