@@ -17,7 +17,8 @@
 #   7. Related   — every related ref points to an existing concept
 #                  (within the same dataset; cross-dataset refs skipped)
 #   8. Bibliography — entries are arrays, ids unique within each file,
-#                  every id is actually cited by some concept
+#                  every id is actually cited by some concept (the register's
+#                  own publication record excepted)
 
 require "yaml"
 require "set"
@@ -94,6 +95,7 @@ class DatasetValidator
 
   def load_bibliography_ids
     path = File.join(@dataset_path, "bibliography.yaml")
+    @bib_urn_by_id = {}
     return Set.new unless File.exist?(path)
 
     data = YAML.load_file(path)
@@ -109,6 +111,7 @@ class DatasetValidator
         next
       end
       ids << entry["id"]
+      @bib_urn_by_id[entry["id"]] = entry["urn"] if entry["urn"]
     end
 
     dups = ids.group_by { |x| x }.select { |_, v| v.size > 1 }.keys
@@ -354,8 +357,17 @@ class DatasetValidator
     sources_per_file.each_value { |sources| sources.each { |s| cited << s } }
     cited_non_urn = cited.reject { |s| s =~ /\Aurn:/ }
 
-    orphans = @bib_ids - cited_non_urn
+    orphans = @bib_ids - cited_non_urn - own_publication_ids
     orphans.each { |o| warning("bibliography id #{o.inspect} is never cited by any concept") }
+  end
+
+  # The register's own publication record exists so the edition's URN resolves
+  # in /v1/sources; concepts cite the publications they were adapted from, so
+  # the self record is expected to be uncited.
+  def own_publication_ids
+    urn = @register.is_a?(Hash) ? @register["urn"] : nil
+    ref = @register.is_a?(Hash) ? @register["ref"] : nil
+    @bib_ids.select { |id| (urn && @bib_urn_by_id[id] == urn) || (ref && id == ref) }.to_set
   end
 
   def internal_source_refs
