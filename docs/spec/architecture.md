@@ -148,13 +148,16 @@ brand audit allows that host and nothing else.
 - This repo: `scripts/validate_datasets.rb` (CI) and a green `npm run build`.
 - Brand and accessibility gate: serve a built `dist/`
   (`node docs/presentations/2026-12-viml-register/preview-proxy.mjs dist
-  8899`) and run `node scripts/audit_brand.mjs http://localhost:8899/vocab`.
-  It measures WCAG AA contrast in both color schemes, visible focus,
-  horizontal overflow at 390px across the person-facing routes, and
-  third-party requests (the zone's analytics beacon is reported, not
-  counted); it exits non-zero on any failure outside the exemption classes
-  stated in its header (separator glyphs, inactive controls). It also runs
-  against production.
+  8899`) and run `node scripts/audit_brand.mjs http://localhost:8899/vocab`
+  (or `npm run audit -- http://localhost:8899/vocab`). It measures WCAG AA
+  contrast in both color schemes, visible focus, horizontal overflow at
+  390px across the person-facing routes, and third-party requests (the
+  zone's analytics beacon is reported, not counted); it exits non-zero on
+  any failure outside the exemption classes stated in its header
+  (separator glyphs, inactive controls). It also runs against production,
+  and CI runs it on every build before the Pages artifact is uploaded, so
+  a contrast, focus, overflow, or third-party regression blocks the
+  deploy.
 - glossarist-server: `npm test` + `npx tsc --noEmit`; the golden suite
   (`scripts/golden.mjs`, 47 cases — including the semantic register filter)
   against **production and the dev origin**

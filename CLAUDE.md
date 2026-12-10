@@ -97,10 +97,12 @@ Do NOT use language suffixes like `title_fra` or `description_fra`. Always use n
 
 ## CI
 
-Push to `main` triggers `.github/workflows/build_deploy.yml`:
-1. Install `@glossarist/concept-browser` from npm (always released version, never git)
-2. Run `npx concept-browser build`
-3. Deploy `dist/` to GitHub Pages
+`.github/workflows/build_deploy.yml` runs on PRs and on push to `main`:
+1. Validate datasets (`ruby scripts/validate_datasets.rb`)
+2. Install `@glossarist/concept-browser` from npm (always released version, never git)
+3. Run `npx concept-browser build`
+4. Brand and accessibility audit (`npm run audit` against a local preview of `dist/`, with Playwright as a devDependency) — a failure blocks the deploy
+5. Deploy `dist/` to GitHub Pages (main only)
 
 Note: Edition scrapers in `scripts/historical/` are one-shots that have already run. They are not part of routine workflow. See `scripts/historical/README.md`.
 
