@@ -163,15 +163,20 @@ for (const route of ROUTES_390) {
   await narrow.waitForTimeout(300);
   const r = await narrow.evaluate(() => {
     const vw = document.documentElement.clientWidth;
-    let count = 0;
-    for (const el of (document.querySelector('main') || document.body).querySelectorAll('*')) {
+    const name = (el) => {
+      const cls = typeof el.className === 'string' && el.className.trim() ? '.' + el.className.trim().split(/\s+/).join('.') : '';
+      return `${el.tagName.toLowerCase()}${cls} right=${Math.round(el.getBoundingClientRect().right)}`;
+    };
+    const offenders = [];
+    // every element, not just <main> — the header and footer are outside it
+    for (const el of [document.documentElement, document.body, ...document.body.querySelectorAll('*')]) {
       const b = el.getBoundingClientRect();
-      if (b.width > 0 && b.right > vw + 1) count++;
+      if (b.width > 0 && b.right > vw + 1) offenders.push(name(el));
     }
-    return { scrollW: document.documentElement.scrollWidth, vw, count };
+    return { scrollW: document.documentElement.scrollWidth, vw, count: offenders.length, offenders: offenders.slice(0, 5) };
   });
   const ok = r.scrollW <= r.vw && r.count === 0;
-  if (!ok) failures.push(`390px ${route}: ${r.count} element(s) extend past the viewport (scrollWidth ${r.scrollW})`);
+  if (!ok) failures.push(`390px ${route}: ${r.count} element(s) extend past the viewport (scrollWidth ${r.scrollW})${r.offenders.length ? ' — ' + r.offenders.join(' | ') : ''}`);
   console.log(`[390px] ${route}: ${ok ? 'ok' : 'OVERFLOW'}`);
 }
 if (SHOTS) {
