@@ -1,0 +1,10 @@
+---
+# The edition's own bibliographic record: every concept cites it via
+# urn:oiml:pub:v:1:1968 (the API's /v1/sources resolves this URN).
+# id: source-string format used in concept sources (machine lookup)
+# reference: canonical display form
+
+- id: "OIML V 1:1968"
+  urn: "urn:oiml:pub:v:1:1968"
+  reference: "OIML V 1:1968"
+  title: "International Vocabulary of Legal Metrology"

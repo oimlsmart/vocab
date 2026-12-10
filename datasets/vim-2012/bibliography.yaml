@@ -1,0 +1,11 @@
+---
+# The edition's own bibliographic record: every concept cites it via
+# urn:oiml:pub:v:2:2012 (the API's /v1/sources resolves this URN).
+# id: source-string format used in concept sources (machine lookup)
+# reference: canonical display form
+
+- id: "OIML V 2-200:2012"
+  urn: "urn:oiml:pub:v:2:2012"
+  reference: "OIML V 2-200:2012"
+  title: "International Vocabulary of Metrology – Basic and General Concepts and Associated Terms (VIM)"
+  link: https://www.bipm.org/en/committees/jc/jcgm/publications

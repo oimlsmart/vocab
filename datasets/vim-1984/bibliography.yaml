@@ -1,0 +1,10 @@
+---
+# The edition's own bibliographic record: every concept cites it via
+# urn:oiml:pub:v:2:1984 (the API's /v1/sources resolves this URN).
+# id: source-string format used in concept sources (machine lookup)
+# reference: canonical display form
+
+- id: "OIML V 2:1984"
+  urn: "urn:oiml:pub:v:2:1984"
+  reference: "OIML V 2:1984"
+  title: "International Vocabulary of Basic and General Terms in Metrology (VIM)"

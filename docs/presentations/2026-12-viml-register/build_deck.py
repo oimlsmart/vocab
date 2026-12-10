@@ -404,7 +404,7 @@ slide(
     "<li><b>Post-quantum signing awaits the runtime.</b> ML-DSA is implemented and tested; the edge does not expose it yet.</li>"
     "<li><b>SPARQL is a subset.</b> No named graphs; no whole-store scans. GRAPH and FROM NAMED are not implemented, and a query whose intermediate result exceeds the solution ceiling is refused with a report saying so.</li></ul></div>"
     '<div class="col"><ul><li><b>Entity shapes are not yet vendored.</b> Recognized entities have pages, an API and verification; their SHACL shapes and the <span class="sky">re:</span> module are pending in concept-model.</li>'
-    "<li><b>Some content is thinner than the model.</b> VIM and VIML entries cite their source edition as data (the API's sources array); the bibliographic records behind those citations are not in the datasets yet, and the SI registers carry no modeled supersession.</li>"
+    "<li><b>The SI registers carry no modeled supersession.</b> Their datasets are single-edition, so there is no edition lineage to model.</li>"
     "<li><b>First requests are slow.</b> A cold SPARQL instance builds its index on first use, and a generated answer takes several seconds.</li>"
     "<li><b>Operational owner gates remain.</b> Editorial publishing and review-sweep email need the owner's secrets; the www → vocab redirect rule and the w3id permalink need the owner's accounts.</li></ul></div></div>"
     '<p class="lead" style="margin-top:12px">Each of these is a known, stated gap with an owner; none is a silent failure.</p>'
