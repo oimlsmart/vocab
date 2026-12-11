@@ -1,0 +1,15 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/registry/server-card-1.json",
+  "name": "glossarist-mcp",
+  "display_name": "Glossarist Vocabulary Service",
+  "version": "0.2.0",
+  "description": "Model Context Protocol server over the Glossarist vocabulary registers: search (keyword + semantic, cross-lingual), concept retrieval, edition lineage, and citation resolution against authoritative terminology (OIML VIM/VIML, CIE ILV, SI units).",
+  "endpoint": "https://vocab.oimlsmart.org/mcp",
+  "transports": ["streamable-http"],
+  "protocol_versions": ["2026-07-28", "2025-06-18"],
+  "tools": ["list_registers", "search_concepts", "search_concepts_semantic", "get_concept", "get_lineage", "list_editions", "resolve_citation"],
+  "auth": { "status": "not-required-for-read-tools", "planned": "OAuth via id.oimlsmart.org for write tools" },
+  "rights": "Vocabulary content © its registries (VIM/VIML text © JCGM/BIPM/ISO; OIML vocabulary © OIML/BIML)",
+  "package": { "registry": "npm", "name": "glossarist-mcp", "version": "0.2.0" },
+  "repository": "https://github.com/glossarist/glossarist-mcp"
+}

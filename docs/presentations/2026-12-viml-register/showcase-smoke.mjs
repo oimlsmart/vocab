@@ -1,5 +1,5 @@
-// Live smoke for the showcase UI: every page a human will click on the
-// announcement, exercised against a real browser and the live register API.
+// Live smoke for the showcase UI: every page a visitor can click on the
+// site, exercised against a real browser and the live register API.
 // Usage: node showcase-smoke.mjs https://vocab.oimlsmart.org/vocab
 // Playwright lives in the sibling concept-browser checkout by default;
 // override with PLAYWRIGHT_MODULE, or install playwright locally.

@@ -22,6 +22,8 @@ get /v1/keys keys
 get /v1/registers/vim-2012/workflow workflow-vim-2012
 get "/v1/entities?register=vim-2012" entities
 get "/v1/entities/oiml-biml?register=vim-2012" entity-oiml-biml
+get /mcp-server-card.json mcp-card
+curl -sS -m 90 -H 'accept: application/json' "$B/conformance" > "$CAP/conformance.json"
 curl -sS -m 60 -X POST -H 'content-type: application/json' -d '{"uuid":"1.01"}' "$B/v1/registers/viml-2022/verify" > "$CAP/verify-legal-metrology.json"
 
 # The credential as stored (its proof value is shortened for the slide).

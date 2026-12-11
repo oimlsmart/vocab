@@ -37,6 +37,8 @@ render step fails if a slide overflows its page.
 2. Nothing on a slide may be typed in — if a figure cannot be captured,
    it does not go on a slide.
 3. The render gate (`render.mjs`) fails on overflow; do not bypass it.
+4. Every feature slide carries one plain line saying why the feature is
+   useful to the person using the register ("Why it is useful: …").
 
 ## Playwright location
 
