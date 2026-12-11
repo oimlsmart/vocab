@@ -102,10 +102,15 @@ the editions once — do not re-run those.
 
 The browser carries the OIML SMART identity (guide:
 `oimlsmart/branding/BRANDING.txt`; web tokens:
-`site-shell/src/styles/tokens.css`). The root front door applies the same
-tokens and loads the same font kit from `/vocab/fonts/`
-(glossarist/glossarist-server#152, pending deploy; until then production
-serves its previous palette). Sources in this repo:
+`site-shell/src/styles/tokens.css`). The root front door (glossarist-server
+`src/home.ts`) mounts the house shell's machinery — `tokens.css` vendored
+from `@oimlsmart/site-shell` at `/shell/` with a provenance manifest (the
+glossarist-server sync script refreshes it), the smart platform's theme
+values (Inter, Source Serif 4, `#f0eae2`, slate; self-hosted at
+`/fonts/`), the shell's header/footer anatomy, and its theme contract
+(`dark` on `<html>`, a persisted light/dark/system preference). The page
+still renders live from the register catalog (ADR 0006). Sources in
+this repo:
 
 - `site-config.yml` `branding` — Brand Blue `#004996` primary, Midnight
   Navy `#003369` dark; the font slots declare Fraunces (title, heading),
