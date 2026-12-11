@@ -105,52 +105,86 @@ VERIFY_CURL = ("$ curl -X POST -H 'content-type: application/json' \\\n"
 VERIFY_BODY = '{ "uuid": "1.01" }'
 NL = "\n"
 
+FONT_DIR = os.path.join(HERE, "..", "..", "..", "fonts")
+LOGO_DIR = os.path.join(HERE, "..", "..", "..", "logos", "brand")
+
+
+def _b64(path):
+    with open(path, "rb") as f:
+        return base64.b64encode(f.read()).decode("ascii")
+
+
+def _svg_img(path, height, cls, alt):
+    return ('<img class="' + cls + '" alt="' + esc(alt) + '" style="height:' + str(height) + 'px;width:auto" '
+            'src="data:image/svg+xml;base64,' + _b64(path) + '">')
+
+
+# The house display and text faces (site-shell tokens.css), embedded so the
+# HTML and the PDF are self-contained; latin subsets carry the deck's text.
+FONTS = "\n".join(
+    "@font-face { font-family: '%s'; font-style: %s; font-weight: %d; font-display: block; "
+    "src: url(data:font/woff2;base64,%s) format('woff2'); }"
+    % (family, style, weight, _b64(os.path.join(FONT_DIR, fname)))
+    for family, weight, style, fname in (
+        ("Fraunces", 600, "normal", "fraunces-600-latin.woff2"),
+        ("IBM Plex Sans", 400, "normal", "ibm-plex-sans-400-latin.woff2"),
+        ("IBM Plex Sans", 400, "italic", "ibm-plex-sans-400-italic-latin.woff2"),
+        ("IBM Plex Sans", 600, "normal", "ibm-plex-sans-600-latin.woff2"),
+        ("IBM Plex Sans", 700, "normal", "ibm-plex-sans-700-latin.woff2"),
+        ("IBM Plex Mono", 400, "normal", "ibm-plex-mono-400-latin.woff2"),
+    )
+)
+
+VOCAB_MARK = _svg_img(os.path.join(LOGO_DIR, "oiml-logo_vocab-light.svg"), 64, "brandmark-img", "OIML SMART Vocabulary")
+GLOBE_MARK = _svg_img(os.path.join(LOGO_DIR, "oiml-logo_globe-light.svg"), 16, "mark", "OIML")
+
 CSS = """
 @page { size: 1280px 720px; margin: 0; }
 * { box-sizing: border-box; }
-html, body { margin: 0; background: #071429; }
-body { font-family: "Helvetica Neue", Helvetica, Arial, "PingFang SC", "Noto Sans", sans-serif; color: #e9f1fb; }
+html, body { margin: 0; background: #faf6ee; }
+body { font-family: 'IBM Plex Sans', system-ui, sans-serif; color: #0a1628; }
 .slide { width: 1280px; height: 720px; padding: 52px 72px; page-break-after: always; position: relative; overflow: hidden;
-  background: linear-gradient(160deg, #0b1f3a 0%, #0a1a30 55%, #071429 100%); }
-.slide::after { content: ""; position: absolute; right:-120px; top:-120px; width: 420px; height: 420px; border-radius: 50%;
-  background: radial-gradient(circle, rgba(46,168,255,.18), rgba(46,168,255,0) 70%); }
-h1 { font-size: 54px; line-height: 1.08; margin: 0 0 18px; font-weight: 700; letter-spacing: -0.5px; }
-h2 { font-size: 34px; margin: 0 0 12px; font-weight: 700; letter-spacing: -0.3px; }
-h3 { font-size: 18px; margin: 0 0 8px; color: #2ea8ff; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px; }
-p, li { font-size: 19px; line-height: 1.42; color: #c9d8ea; margin: 0 0 9px; }
-.small { font-size: 15px; color: #9fb3c8; }
-.kicker { color: #2ea8ff; font-size: 18px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; margin-bottom: 18px; }
-.lead { font-size: 23px; color: #e9f1fb; max-width: 1040px; }
-.why { font-size: 15.5px; line-height: 1.42; color: #9fb3c8; margin: 0 0 14px; max-width: 1100px; }
-.why b { color: #2ea8ff; font-weight: 600; }
-.accent { color: #ffd166; }
-.sky { color: #2ea8ff; }
+  background-color: #faf6ee;
+  background-image: linear-gradient(rgba(10,22,40,.045) 1px, transparent 1px), linear-gradient(90deg, rgba(10,22,40,.045) 1px, transparent 1px);
+  background-size: 24px 24px; }
+h1 { font-family: 'Fraunces', Georgia, serif; font-size: 54px; line-height: 1.08; margin: 0 0 18px; font-weight: 600; letter-spacing: -0.5px; color: #001e41; }
+h2 { font-family: 'Fraunces', Georgia, serif; font-size: 34px; margin: 0 0 12px; font-weight: 600; letter-spacing: -0.3px; color: #001e41; }
+h3 { font-size: 13px; margin: 0 0 8px; color: #004996; font-weight: 600; text-transform: uppercase; letter-spacing: 1.2px; }
+p, li { font-size: 19px; line-height: 1.42; color: #3a4a63; margin: 0 0 9px; }
+.small { font-size: 15px; color: #6b7a92; }
+.kicker { color: #004996; font-size: 15px; letter-spacing: 3px; text-transform: uppercase; font-weight: 600; margin-bottom: 12px; }
+.lead { font-size: 23px; color: #0a1628; max-width: 1040px; }
+.why { font-size: 15.5px; line-height: 1.42; color: #6b7a92; margin: 0 0 14px; max-width: 1100px; }
+.why b { color: #004996; font-weight: 600; }
+.accent { color: #92400e; }
+.sky { color: #004996; }
 .cols { display: flex; gap: 36px; align-items: flex-start; }
 .col { flex: 1; min-width: 0; }
 ul { margin: 0 0 10px 22px; padding: 0; }
 li { margin-bottom: 7px; }
 .numbers { display: flex; gap: 28px; margin: 26px 0 10px; }
-.num { flex: 1; background: rgba(46,168,255,.08); border: 1px solid rgba(46,168,255,.25); border-radius: 14px; padding: 18px 20px; }
-.num b { display: block; font-size: 44px; color: #fff; line-height: 1; margin-bottom: 8px; font-weight: 700; }
-.num span { font-size: 16px; color: #9fb3c8; }
-pre.code { background: #06101f; border: 1px solid rgba(159,179,200,.2); border-left: 4px solid #2ea8ff; border-radius: 8px; padding: 12px 14px;
-  font: 13px/1.4 "SFMono-Regular", Menlo, Consolas, monospace; color: #d7e6f7; white-space: pre-wrap; word-break: break-word; margin: 0 0 12px; }
+.num { flex: 1; background: #ffffff; border: 1px solid #ddd2bd; border-radius: 14px; padding: 18px 20px; }
+.num b { display: block; font-family: 'Fraunces', Georgia, serif; font-size: 44px; color: #001e41; line-height: 1; margin-bottom: 8px; font-weight: 600; }
+.num span { font-size: 16px; color: #6b7a92; }
+pre.code { background: #ffffff; border: 1px solid #ddd2bd; border-left: 4px solid #004996; border-radius: 8px; padding: 12px 14px;
+  font: 13px/1.4 'IBM Plex Mono', Menlo, Consolas, monospace; color: #1d2f4d; white-space: pre-wrap; word-break: break-word; margin: 0 0 12px; }
 table { border-collapse: collapse; width: 100%; font-size: 15px; margin: 6px 0 12px; }
-th { text-align: left; color: #9fb3c8; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: .8px; padding: 6px 10px; border-bottom: 1px solid rgba(159,179,200,.35); }
-td { padding: 6px 10px; border-bottom: 1px solid rgba(159,179,200,.14); color: #dbe7f5; vertical-align: top; }
-td.n { text-align: right; font-variant-numeric: tabular-nums; color: #fff; }
-.tag { display: inline-block; font-size: 13px; padding: 2px 9px; border-radius: 999px; border: 1px solid rgba(46,168,255,.5); color: #2ea8ff; margin: 0 6px 6px 0; }
-.ok { color: #5be49b; font-weight: 600; }
-.warn { color: #ffd166; font-weight: 600; }
-.foot { position: absolute; left: 72px; right: 72px; bottom: 26px; display: flex; justify-content: space-between; font-size: 14px; color: #7f93a9; border-top: 1px solid rgba(159,179,200,.18); padding-top: 10px; }
+th { text-align: left; color: #6b7a92; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .8px; padding: 6px 10px; border-bottom: 1px solid #ddd2bd; }
+td { padding: 6px 10px; border-bottom: 1px solid #ebe3d2; color: #2d3e59; vertical-align: top; }
+td.n { text-align: right; font-variant-numeric: tabular-nums; color: #0a1628; }
+.tag { display: inline-block; font-size: 13px; padding: 2px 9px; border-radius: 999px; border: 1px solid rgba(0, 73, 150, 0.4); color: #004996; margin: 0 6px 6px 0; }
+.ok { color: #024873; font-weight: 600; }
+.warn { color: #92400e; font-weight: 600; }
+.foot { position: absolute; left: 72px; right: 72px; bottom: 26px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: #6b7a92; border-top: 1px solid #ddd2bd; padding-top: 10px; }
+.foot img.mark { height: 16px; width: auto; opacity: 0.9; }
 .bar { display: flex; align-items: center; margin-bottom: 5px; font-size: 14px; }
-.bar .lbl { width: 170px; color: #c9d8ea; text-align: right; padding-right: 12px; }
-.bar .track { flex: 1; background: rgba(159,179,200,.12); height: 15px; border-radius: 4px; overflow: hidden; }
-.bar .fill { height: 100%; background: linear-gradient(90deg, #2ea8ff, #6cc6ff); }
-.bar .val { width: 70px; color: #fff; padding-left: 10px; font-variant-numeric: tabular-nums; }
+.bar .lbl { width: 170px; color: #3a4a63; text-align: right; padding-right: 12px; }
+.bar .track { flex: 1; background: #ebe3d2; height: 15px; border-radius: 4px; overflow: hidden; }
+.bar .fill { height: 100%; background: linear-gradient(90deg, #004996, #4d8fe0); }
+.bar .val { width: 70px; color: #0a1628; padding-left: 10px; font-variant-numeric: tabular-nums; }
 .flow { display: flex; align-items: center; gap: 8px; margin: 8px 0 14px; flex-wrap: wrap; }
-.flow .step { background: rgba(46,168,255,.1); border: 1px solid rgba(46,168,255,.35); border-radius: 10px; padding: 9px 13px; font-size: 15px; color: #e9f1fb; }
-.flow .arr { color: #2ea8ff; font-size: 20px; }
+.flow .step { background: #ffffff; border: 1px solid #ddd2bd; border-radius: 10px; padding: 9px 13px; font-size: 15px; color: #0a1628; }
+.flow .arr { color: #004996; font-size: 20px; }
 .vflow { display: flex; flex-direction: column; gap: 7px; margin: 6px 0 12px; }
 .vflow .step { font-size: 16px; }
 table.tight td { padding: 4px 10px; }
@@ -159,8 +193,10 @@ table.tight td { padding: 4px 10px; }
 .side li { margin-bottom: 6px; }
 .dense p.small { font-size: 14px; }
 table.tight { font-size: 14px; }
-.title-slide h1 { font-size: 64px; }
-.title-slide .lead { font-size: 25px; color: #c9d8ea; }
+.brandmark { margin-bottom: 10px; }
+.brandmark img { display: block; }
+.title-slide h1 { font-size: 52px; color: #001e41; }
+.title-slide .lead { font-size: 23px; color: #3a4a63; }
 """
 
 
@@ -169,7 +205,7 @@ def shot_img(name, alt):
     with open(os.path.join(CAP, "shots", name + ".png"), "rb") as f:
         data = base64.b64encode(f.read()).decode("ascii")
     return ('<img alt="' + esc(alt) + '" src="data:image/png;base64,' + data + '" '
-            'style="width:800px;height:520px;object-fit:cover;object-position:top left;border-radius:10px;border:1px solid rgba(159,179,200,.28);display:block">')
+            'style="width:800px;height:500px;object-fit:cover;object-position:top left;border-radius:10px;border:1px solid #ddd2bd;display:block">')
 
 
 def side(intro, items, path):
@@ -179,7 +215,8 @@ def side(intro, items, path):
 
 
 def foot(n, left):
-    return '<div class="foot"><span>' + esc(left) + "</span><span>" + esc(golden["label"]) + "</span><span>" + str(n) + "</span></div>"
+    return ('<div class="foot"><span>' + esc(left) + "</span><span>" + esc(golden["label"])
+            + '</span><span>' + GLOBE_MARK + " " + str(n) + "</span></div>")
 
 
 def bar_chart(rows, maxv):
@@ -234,12 +271,13 @@ lineage_note = _m.group(2) if _m else ""
 lineage_status = conformance_class("lineage-supersession").get("status", "")
 
 _sparql_note = conformance_class("sparql-subset").get("evidenceNote", "")
-_m = re.search(r"coverage ([\d.]+) of the defined (\d+)-item read surface.*?remaining: ([^)]+)", _sparql_note)
-sparql_covered, sparql_items, sparql_remaining = (_m.group(1), _m.group(2), _m.group(3)) if _m else (None, None, None)
+_m = re.search(r"coverage ([\d.]+) of the defined (\d+)-item read surface", _sparql_note)
+_n = re.search(r"read surface \(([^)]+)\)", _sparql_note)
+sparql_covered, sparql_items, sparql_scope = (_m.group(1), _m.group(2), (_n.group(1) if _n else "")) if _m else (None, None, "")
 sparql_limit = (
     "The service's own conformance report scores the read surface at <b>" + esc(str(sparql_covered))
-    + "</b> of its defined " + esc(str(sparql_items)) + "-item surface; remaining: <span class=\"warn\">"
-    + esc(str(sparql_remaining)) + "</span>."
+    + "</b> of its defined " + esc(str(sparql_items)) + "-item surface"
+    + (" (" + esc(str(sparql_scope)) + ")." if sparql_scope else ".")
 ) if sparql_covered else ""
 
 
@@ -318,6 +356,7 @@ calib_count = len(calib)
 
 # 1 — title
 slide(
+    '<div class="brandmark">' + VOCAB_MARK + "</div>"
     '<div class="kicker">OIML · BIML — ' + esc(golden["date"]) + "</div>"
     '<h1>The VIML register:<br>a terminology register you can<br><span class="sky">query, cite, ask, and verify</span></h1>'
     '<p class="lead">The International Vocabulary of Legal Metrology (VIML) and the International Vocabulary of Metrology (VIM), '
@@ -329,7 +368,7 @@ slide(
     '<div class="num"><b>' + str(len(langs)) + "</b><span>languages</span></div>"
     '<div class="num"><b>' + str(len(tools)) + "</b><span>MCP tools for agents</span></div></div>"
     '<p class="small">The responses on these slides are those of the production service on ' + esc(golden["date"]) + "; the response files accompany this deck.</p>"
-    + foot(1, "vocab.oimlsmart.org"), "title-slide")
+    + foot(1, "OIML SMART Vocabulary"), "title-slide")
 
 # 2 — what live means
 slide(
@@ -487,7 +526,7 @@ slide(
     + '<div class="cols"><div class="col"><ul>'
     '<li><b>Revocation status lists are not fetched.</b> A credential that points at one reports <span class="warn">unresolvable</span> until the issuer\'s list is reachable.</li>'
     "<li><b>Post-quantum signing awaits the runtime.</b> ML-DSA is implemented and tested; the edge does not expose it yet.</li>"
-    "<li><b>SPARQL is a subset.</b> No named graphs; no whole-store scans. ' + sparql_limit + ' A query whose intermediate result exceeds the solution ceiling is refused with a report saying so.</li></ul></div>"
+    "<li><b>SPARQL is a subset.</b> Named graphs are supported (GRAPH, FROM, FROM NAMED); a whole-store scan is refused with a report, not a timeout. " + sparql_limit + "</li></ul></div>"
     '<div class="col"><ul><li><b>Entity shapes are not yet vendored.</b> Recognized entities have pages, an API and verification; their SHACL shapes and the <span class="sky">re:</span> module are pending in concept-model.</li>'
     "<li><b>The SI registers carry no modeled supersession.</b> Their datasets are single-edition, so there is no edition lineage to model.</li>"
     "<li><b>First requests are slow.</b> A cold SPARQL instance builds its index on first use, and a generated answer takes several seconds.</li>"
@@ -586,7 +625,7 @@ slide(
     + foot(20, "OIML · BIML"))
 
 doc = ('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>The VIML register</title>'
-       '<meta name="viewport" content="width=1280"><style>' + CSS + "</style></head><body>" + "".join(S) + "</body></html>")
+       '<meta name="viewport" content="width=1280"><style>' + FONTS + CSS + "</style></head><body>" + "".join(S) + "</body></html>")
 with open(OUT, "w", encoding="utf-8") as f:
     f.write(doc)
 print("wrote", OUT, "(" + str(len(S)) + " slides)")

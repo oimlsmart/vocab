@@ -41,12 +41,13 @@ The browser carries the OIML SMART identity: palette and marks from
 `~/src/oimlsmart/branding` (read its `BRANDING.txt` before touching
 styling), type stack from `site-shell/src/styles/tokens.css`, fonts
 self-hosted from `fonts/` — never a font CDN, never `source: google`.
-The brand stylesheet lives in `scripts/inject-brand.mjs` — since the
-0.8.12 pin it is brand alignment only (the package carries the fixes that
-used to be worked around here). The gate is `scripts/audit_brand.mjs`
-(WCAG AA contrast in both themes, focus, 390px, third-party requests).
-Rationale, the stated dataset-color gap and the production tracker
-exception: `docs/spec/architecture.md`, "Branding and accessibility".
+Since the 0.8.15 pin the package itself carries those tokens as its
+defaults; `scripts/inject-brand.mjs` only strips the package's Google
+Fonts tag and links the self-hosted kit. The gate is
+`scripts/audit_brand.mjs` (WCAG AA contrast in both themes, focus, 390px,
+third-party requests). Rationale, the stated dataset-color gap and the
+production tracker exception: `docs/spec/architecture.md`, "Branding and
+accessibility".
 
 ## Key files
 
@@ -62,7 +63,7 @@ exception: `docs/spec/architecture.md`, "Branding and accessibility".
 - `about-eng.md` / `about-fra.md` — Site-level about page content (English and French, covers both VIML and VIM)
 - `logos/` — OIML logo SVGs (main, light variant, dark variant); `logos/brand/` holds the current-generation OIML SMART marks (icon pair used in the header, vocab lockup pair)
 - `fonts/` — self-hosted OIML SMART web fonts (WOFF2, `fonts.css`, OFL licenses); `scripts/sync-public-assets.mjs` copies the kit into the build
-- `scripts/inject-robots.mjs`, `scripts/inject-brand.mjs` — post-build passes over `dist/` (robots meta; brand stylesheet + same-origin fonts, Google Fonts tags removed)
+- `scripts/inject-robots.mjs`, `scripts/inject-brand.mjs` — post-build passes over `dist/` (robots meta; Google Fonts tags removed, self-hosted kit linked)
 - `scripts/audit_brand.mjs` — brand and accessibility gate (see docs/spec/architecture.md)
 - `scripts/validate_datasets.rb` — CI gate, dataset invariant validation (read-only)
 - `scripts/compare_viml_1968_index.rb` — Read-only comparator (viml-1968 index vs concepts)

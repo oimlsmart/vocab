@@ -102,15 +102,20 @@ the editions once — do not re-run those.
 
 The browser carries the OIML SMART identity (guide:
 `oimlsmart/branding/BRANDING.txt`; web tokens:
-`site-shell/src/styles/tokens.css`). The root front door (glossarist-server
-`src/home.ts`) mounts the house shell's machinery — `tokens.css` vendored
-from `@oimlsmart/site-shell` at `/shell/` with a provenance manifest (the
-glossarist-server sync script refreshes it), the smart platform's theme
-values (Inter, Source Serif 4, `#f0eae2`, slate; self-hosted at
-`/fonts/`), the shell's header/footer anatomy, and its theme contract
-(`dark` on `<html>`, a persisted light/dark/system preference). The page
-still renders live from the register catalog (ADR 0006). Sources in
-this repo:
+`site-shell/src/styles/tokens.css`). Since concept-browser 0.8.15 the
+package itself carries those tokens as its defaults — the navy ink ramp,
+cream paper, the site-shell dark ramp, Brand Blue / amber accents, and
+the Fraunces / IBM Plex Sans / IBM Plex Mono stacks — so the build needs
+no brand-alignment stylesheet. The root front door (glossarist-server
+`src/home.ts`) mounts the same system: `tokens.css` vendored from
+`@oimlsmart/site-shell` at `/shell/` with a provenance manifest (the
+glossarist-server sync script refreshes it), the shell's semantic
+variables and type stacks, self-hosted at `/fonts/` (the same kit as
+this repo's `fonts/`), the shell's header/footer anatomy, and its theme
+contract (`dark` on `<html>`, a persisted light/dark/system
+preference). The page declares only its chrome literals, mapped to the
+palette, and still renders live from the register catalog (ADR 0006).
+Sources in this repo:
 
 - `site-config.yml` `branding` — Brand Blue `#004996` primary, Midnight
   Navy `#003369` dark; the font slots declare Fraunces (title, heading),
@@ -119,15 +124,13 @@ this repo:
   theme, and is also the favicon source.
 - `fonts/` — the self-hosted WOFF2 kit with `fonts.css` and the OFL
   licenses. Public pages load no font CDN.
-- `scripts/inject-brand.mjs` — the brand stylesheet, injected last in
-  `<head>` of every built page. Until 0.8.12 it also carried workarounds
-  for package defects (dark-mode accent, small-viewport overflow,
-  hardcoded showcase faces — glossarist/concept-browser#308 and #309);
-  0.8.12 carries those fixes and the workarounds are gone. What remains
-  is brand alignment: the muted ink steps aligned to AA-compliant
-  navy-slate values, and the package's decorative gold mapped to the
-  palette's warm accent (the edition-series accent is re-accented through
-  the `colors.groupKind` config channel).
+- `scripts/inject-brand.mjs` — the post-build pass: it strips the
+  package's Google Fonts tag block (never a font CDN) and links the
+  self-hosted kit last in `<head>`. Until concept-browser 0.8.15 it also
+  carried brand-alignment rules and workarounds (dark-mode accent,
+  small-viewport overflow, hardcoded faces — glossarist/concept-browser
+  #308, #309, #315, #316); the 0.8.15 pin carries all of that upstream,
+  and the stylesheet is gone.
 
 **Dataset-colored chips and counts.** The package renders edition chips
 and counts with inline colors from the dataset `color:` entries. Until
@@ -138,7 +141,7 @@ unreadable as text on a light surface at any lightness — so the fix is in
 the package: concept-browser 0.8.12 (glossarist/concept-browser#309)
 chooses chip text from the background's measured luminance and uses a
 variant as text only when it clears 4.5:1, leaving the colors unchanged.
-The pin is `^0.8.12`, the audit carries no exemption for this class, and
+The pin is `^0.8.15`, the audit carries no exemption for this class, and
 the current edition's dark variant is the brand's Sky Blue `#61b4ff`.
 
 **No trackers, no external CDNs — one exception.** The build emits no

@@ -115,6 +115,43 @@ branding:
   favicon: logos/brand/oiml-logo_icon-light.svg
   owner_name: OIML
   owner_url: https://www.oiml.org
+  # The origin root page (glossarist-server's front door) renders these
+  # deployment values from this file — the server source carries none of
+  # them. The lockup pair for the footer sign-off (copied into the build
+  # by scripts/sync-public-assets.mjs), the self-hosted font kit, and the
+  # site-shell palette as data (site-shell/src/styles/tokens.css is the
+  # token source of truth; values are copied here, never imported).
+  footer_logo:
+    path: /vocab/logos/brand/oiml-logo_vocab-light.svg
+    alt: OIML SMART Vocabulary
+    light: /vocab/logos/brand/oiml-logo_vocab-light.svg
+    dark: /vocab/logos/brand/oiml-logo_vocab-dark.svg
+  font_css: /vocab/fonts/fonts.css
+  theme_light:
+    paper: '#faf6ee'
+    paper_soft: '#ffffff'
+    paper_raised: '#f5ede0'
+    ink: '#0a1628'
+    ink_soft: '#3a4a63'
+    ink_muted: '#6b7a92'
+    rule: '#ddd2bd'
+    rule_soft: '#ebe3d2'
+  theme_dark:
+    paper: '#0a1628'
+    paper_soft: '#13233d'
+    paper_raised: '#18294a'
+    ink: '#f5efe4'
+    ink_soft: '#c2cad8'
+    ink_muted: '#8d9bb4'
+    rule: '#1f3357'
+    rule_soft: '#152543'
+footer_nav:
+  - label: About OIML SMART
+    route: https://www.oimlsmart.org/about/what-is-smart
+  - label: OIML
+    route: https://www.oiml.org
+social:
+  github: https://github.com/oimlsmart
 features:
   news: false
   stats: true
