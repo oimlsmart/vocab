@@ -39,6 +39,14 @@ render step fails if a slide overflows its page.
 3. The render gate (`render.mjs`) fails on overflow; do not bypass it.
 4. Every feature slide carries one plain line saying why the feature is
    useful to the person using the register ("Why it is useful: …").
+5. The deck carries the OIML SMART identity, per BRANDING.txt and
+   site-shell tokens.css: cream paper `#faf6ee` with the blueprint grid,
+   the navy ink ramp, Brand Blue `#004996` with the amber accent used
+   sparingly, and the Fraunces / IBM Plex Sans / IBM Plex Mono stacks.
+   The faces and the marks (vocabulary lockup on the title slide, globe
+   in the footer, light variants on the light surface) are embedded, so
+   the HTML and the PDF are self-contained. No colours or faces outside
+   the token set.
 
 ## Playwright location
 

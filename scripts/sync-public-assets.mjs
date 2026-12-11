@@ -22,6 +22,11 @@ const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const src = resolve(repoRoot, 'fonts');
 const dest = resolve(repoRoot, 'public', 'fonts');
 
+// The brand marks the deployment config references (the front door's
+// footer sign-off rides the same build): logos/brand → public/logos/brand.
+const brandSrc = resolve(repoRoot, 'logos', 'brand');
+const brandDest = resolve(repoRoot, 'public', 'logos', 'brand');
+
 if (!existsSync(src)) {
   console.error(`sync-public-assets: missing ${src}`);
   process.exit(1);
@@ -30,3 +35,6 @@ rmSync(dest, { recursive: true, force: true });
 cpSync(src, dest, { recursive: true });
 const n = readdirSync(dest).length;
 console.log(`sync-public-assets: ${n} entries → public/fonts/`);
+rmSync(brandDest, { recursive: true, force: true });
+cpSync(brandSrc, brandDest, { recursive: true });
+console.log(`sync-public-assets: ${readdirSync(brandDest).length} marks → public/logos/brand/`);
