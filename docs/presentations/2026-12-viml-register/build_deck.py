@@ -358,7 +358,7 @@ calib_count = len(calib)
 slide(
     '<div class="brandmark">' + VOCAB_MARK + "</div>"
     '<div class="kicker">OIML · BIML — ' + esc(golden["date"]) + "</div>"
-    '<h1>The VIML register:<br>a terminology register you can<br><span class="sky">query, cite, ask, and verify</span></h1>'
+    '<h1>The vocabulary registers:<br>terminology you can<br><span class="sky">query, cite, ask, and verify</span></h1>'
     '<p class="lead">The International Vocabulary of Legal Metrology (VIML) and the International Vocabulary of Metrology (VIM), '
     "published as a machine-readable register: dereferenceable entries, edition lineage, SPARQL, MCP for AI agents, cited answers to "
     "natural-language questions, and cryptographically verifiable credentials. The service runs at vocab.oimlsmart.org.</p>"
@@ -378,7 +378,7 @@ slide(
     "<li><b>VIML</b> (1968, 2000, 2013, 2022) and <b>VIM</b> (1984–2012) alongside OIML recommendations, the SI units and quantities, and the CIE lighting vocabulary — "
     + str(len(registers)) + " registers in one service.</li>"
     "<li>Every entry has a permanent web address that returns JSON, JSON-LD, Turtle, TBX or CSV.</li>"
-    '<li>Editions are linked: <span class="accent">supersession is modeled in the datasets</span> and served as lineage data for the VIM and CIE series.</li>'
+    '<li>Editions are linked: <span class="accent">supersession is modeled in the datasets that model it</span> and served as lineage data — the coverage figure is stated on the limits slide.</li>'
     '</ul></div><div class="col"><h3>Built for machines and for people</h3><ul>'
     "<li><b>SPARQL</b> over the register's model, every language.</li>"
     "<li><b>MCP</b>: the standard protocol AI agents use — " + str(len(tools)) + " tools.</li>"
@@ -470,12 +470,12 @@ slide(
 slide(
     "<h2>Verifiable credentials — a copy can be proved authentic</h2>"
     + why("a definition you downloaded, forwarded or quoted can be checked against the register's own key — altered copies read “invalid”, outdated ones “stale”.")
-    + '<div class="cols" style="gap:28px"><div class="col" style="flex:1.4"><h3>The credential for VIML 2022 entry 1.01</h3>' + code(credential_text, 860)
+    + '<div class="cols" style="gap:28px"><div class="col" style="flex:1.4"><h3>The credential for VIML 2022 entry 1.01</h3>' + code(credential_text, 790)
     + '<p class="small">Signed by the register over canonical JSON; the subject states only what the register itself states.</p></div>'
     + '<div class="col"><h3>Anyone can verify — anonymously</h3>' + code(VERIFY_CURL + json.dumps(verify_summary, indent=1), 420)
     + '<p class="small">Public keys at <span class="sky">/v1/keys</span> (kid <span class="sky">' + esc(kid) + '</span>). Tampering → <span class="warn">invalid</span>; past validity → <span class="warn">stale</span>; '
-    + 'an unreachable issuer → <span class="warn">unresolvable</span> — never a silent pass.</p>'
-    + '<p class="small">Proof suite in production today: <b>' + esc(verify_suites) + '</b>. A post-quantum suite (ML-DSA) is implemented and passes its test vectors; the runtime does not offer it yet.</p></div></div>'
+    + 'an unreachable issuer → <span class="warn">unresolvable</span> — the service never reports a silent pass.</p>'
+    + '<p class="small">Proof suite in production: <b>' + esc(verify_suites) + '</b>; ML-DSA (post-quantum) is implemented and tested, awaiting the runtime.</p></div></div>'
     + foot(9, "vocab.oimlsmart.org/v1/keys"), "dense")
 
 # 10 — recognized entities
@@ -539,7 +539,7 @@ slide(
     "<h2>The front door teaches</h2>"
     + why("a new visitor lands on one page that says what the registers are and hands them to the right surface — with the house theme, remembered.")
     + '<div class="cols" style="gap:28px;align-items:flex-start"><div style="flex-shrink:0">' + shot_img("root", "The front door page.") + "</div>"
-    + '<div class="side" style="width:308px;flex-shrink:0"><p>The bare domain is a person-readable home for the whole service, rendered by the serving worker in the house shell\'s design: the OIML SMART Vocabulary lockup, the theme toggle, and no client framework.</p><ul>'
+    + '<div class="side" style="width:308px;flex-shrink:0"><p>The bare domain is a person-readable home for the whole service. The serving worker renders it from this deployment\'s own site configuration — the name, the marks, the palette and the type included — so nothing about this deployment is written into the server.</p><ul>'
     + "<li><b>How to use this site</b> — " + esc(str(front_door_steps)) + " worked tasks, each linking into the browser.</li>"
     + "<li><b>The registers</b> — grouped by series, with concept counts and direct downloads.</li>"
     + "<li><b>One question box</b> — hands over to Ask with the question prefilled.</li>"
@@ -580,7 +580,7 @@ slide(
     + '<div class="cols" style="gap:28px;align-items:flex-start"><div style="flex-shrink:0">' + shot_img("verify", "Entry verification in the browser.") + "</div>"
     + side("On VIML 2022 entry 1.01, “Check credentials” asks the register's anonymous verification read model.",
            ["<b>" + esc(str(pages["verifySummary"])) + "</b> — the page's own check, re-run at capture time.",
-            "Tampering → <span class='warn'>invalid</span>; past validity → <span class='warn'>stale</span>; an unreachable issuer → <span class='warn'>unresolvable</span>. Never a silent pass.",
+            "Tampering → <span class='warn'>invalid</span>; past validity → <span class='warn'>stale</span>; an unreachable issuer → <span class='warn'>unresolvable</span>. The service never reports a silent pass.",
             esc(verify_suites) + " today; ML-DSA (post-quantum) is implemented and tested, awaiting the runtime."],
            "vocab.oimlsmart.org/vocab/dataset/viml-2022/concept/1.01") + "</div>"
     + foot(17, "vocab.oimlsmart.org/vocab/dataset/viml-2022/concept/1.01"))

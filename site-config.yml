@@ -126,6 +126,11 @@ branding:
     alt: OIML SMART Vocabulary
     light: /vocab/logos/brand/oiml-logo_vocab-light.svg
     dark: /vocab/logos/brand/oiml-logo_vocab-dark.svg
+  # The mount segment the browser is served under; the front door composes
+  # its browser links from it. (The generator passes branding through
+  # wholesale but cherry-picks top-level keys, so the front-door extensions
+  # live under branding.)
+  base_path: /vocab
   font_css: /vocab/fonts/fonts.css
   theme_light:
     paper: '#faf6ee'
