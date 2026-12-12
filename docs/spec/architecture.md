@@ -47,11 +47,18 @@ second base.
    `scripts/upload-site-mount.mjs` (batched through the worker's
    `/admin/upload` route — the whole directory, assets and data alike).
 3. **Ingest.** glossarist-server's
-   `scripts/ingest.mjs --data <this repo>/dist/data --build-id <id> --push
+   `scripts/ingest.mjs --data <this repo>/dist/data --site <this repo>/dist
+   --ontologies <concept-model dist> --build-id <id> --push
    [--r2-via <worker-url>]` writes the D1 index and the R2 aggregates. For
    multi-tenant deployments every tenant is uploaded with `--no-switch`
    first; one final ingest run then flips the serving switch (KV build id),
-   so the origin never serves a half-populated build.
+   so the origin never serves a half-populated build. Before the flip the
+   ingest's parity gate compares the new build against the currently served
+   one — every declared mount (`SITE_MOUNTS` in the deployment's wrangler
+   vars) and the ontologies must be present, or the run refuses to switch
+   and names what is missing. The deployment manifest itself (mounts,
+   browser mount, canonical origin) rides the wrangler config's vars; the
+   server source carries no deployment topology.
 4. **Serving.** The worker maps `/vocab` (and `/cie`) onto the build's site
    trees. Extension-less routes fall back to the SPA shell with 200; a
    missing file with an extension stays 404. `/v1`, `/sparql`, `/mcp`,
