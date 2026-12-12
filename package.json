@@ -9,7 +9,7 @@
     "audit": "node scripts/audit_brand.mjs"
   },
   "dependencies": {
-    "@glossarist/concept-browser": "^0.8.17",
+    "@glossarist/concept-browser": "^0.8.19",
     "glossarist": "^0.4.65"
   },
   "overrides": {
