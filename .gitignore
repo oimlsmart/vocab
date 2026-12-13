@@ -12,3 +12,6 @@ reference-docs/TC1_*
 reference-docs/*_2CD_*
 vendor/
 .cb-content/
+
+# the concept-browser local cache (regenerates on every run)
+.gcb-cache/
