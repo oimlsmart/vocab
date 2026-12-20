@@ -12,6 +12,10 @@ status: valid
 id: 54603038-099e-46b4-98aa-456bccbb9260
 schema_version: '3'
 related:
+- type: supersedes
+  ref:
+    source: urn:oiml:pub:v:2:2007
+    id: '5.12'
 - type: related_concept
   ref:
     source: urn:oiml:pub:v:2:2012
