@@ -12,6 +12,10 @@ status: valid
 id: b563fd23-5992-4cf5-b4f9-573a774956f6
 schema_version: '3'
 related:
+- type: supersedes
+  ref:
+    source: urn:oiml:pub:v:2:2007
+    id: '2.50'
 - type: narrower_generic
   ref:
     source: urn:oiml:pub:v:2:2012

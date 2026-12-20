@@ -12,6 +12,10 @@ status: valid
 id: 8c8a461b-1b27-4d72-aa19-6559d3ff14a2
 schema_version: '3'
 related:
+- type: supersedes
+  ref:
+    source: urn:oiml:pub:v:2:2007
+    id: '2.29'
 partitive_relations:
 - comprehensive:
     source: urn:oiml:pub:v:2:2012

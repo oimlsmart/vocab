@@ -12,6 +12,10 @@ status: valid
 id: 379270a8-c0d1-45e5-8dd2-0efe05c01d99
 schema_version: '3'
 related:
+- type: supersedes
+  ref:
+    source: urn:oiml:pub:v:2:2007
+    id: '2.36'
 - type: related_concept
   ref:
     source: urn:oiml:pub:v:2:2012
