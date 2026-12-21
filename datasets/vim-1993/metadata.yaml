@@ -1,0 +1,31 @@
+---
+shortname: vim-1993
+version: 1.0.0
+title: OIML V 2:1993
+description: Superseded by the 2007 edition. 120 concepts in 6 chapters covering quantities and units, measurements, measurement results, measuring instruments, characteristics of measuring instruments, and measurement standards.
+owner: OIML
+tags:
+  - metrology
+  - oiml
+  - vocabulary
+concept_count: 120
+languages:
+  - eng
+  - fra
+created_at: '2026-12-21T00:00:00Z'
+created_by: oimlsmart/vocab GCR packager
+glossarist_version: 0.4.66
+schema_version: '3'
+uri: urn:oiml:pub:v:2:1993*
+uri_prefix: urn:oiml:pub:v:2:1993
+statistics:
+  total_concepts: 120
+  languages:
+    - eng
+    - fra
+  concepts_with_definitions: 120
+  concepts_with_sources: 0
+  concepts_by_status:
+    valid: 240
+homepage: https://vocab.oimlsmart.org/vocab
+repository: https://github.com/oimlsmart/vocab

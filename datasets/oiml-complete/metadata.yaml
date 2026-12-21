@@ -1,0 +1,38 @@
+---
+shortname: oiml-complete
+version: 1.0.0
+title: OIML Complete Vocabulary
+description: Comprehensive terminology index derived from all OIML publications — every terminology entry from every OIML publication, with full provenance. ~7,000 concepts across ~300+ publications.
+owner: OIML
+tags:
+  - metrology
+  - oiml
+  - vocabulary
+  - derived
+concept_count: 6031
+languages:
+  - deu
+  - eng
+  - fra
+  - pol
+  - spa
+created_at: '2026-12-21T00:00:00Z'
+created_by: oimlsmart/vocab GCR packager
+glossarist_version: 0.4.66
+schema_version: '3'
+uri: urn:oiml:dataset:oiml-complete*
+uri_prefix: urn:oiml:dataset:oiml-complete
+statistics:
+  total_concepts: 6031
+  languages:
+    - deu
+    - eng
+    - fra
+    - pol
+    - spa
+  concepts_with_definitions: 6017
+  concepts_with_sources: 0
+  concepts_by_status:
+    valid: 8947
+homepage: https://vocab.oimlsmart.org/vocab
+repository: https://github.com/oimlsmart/vocab

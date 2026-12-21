@@ -19,6 +19,10 @@
 #   8. Bibliography — entries are arrays, ids unique within each file,
 #                  every id is actually cited by some concept (the register's
 #                  own publication record excepted)
+#   9. GCR         — metadata.yaml present with the GCR required fields,
+#                  consistent with the dataset id, concept_count, languages
+#                  and schema_version (a dataset directory is a Glossarist
+#                  Concept Repository package source)
 
 require "yaml"
 require "set"
@@ -37,6 +41,7 @@ class DatasetValidator
     @errors = []
     @warnings = []
     @collected_uuids = {} # uuid -> "concepts/X.yaml"
+    @actual_languages = Set.new
     @concepts_dir = File.join(@dataset_path, "concepts")
     @register = load_register
     @bib_ids = load_bibliography_ids
@@ -78,6 +83,7 @@ class DatasetValidator
     check_related_resolve(related_per_file)
     check_supersedes_cross_dataset(related_per_file)
     check_bibliography_coverage(sources_per_file)
+    check_gcr_metadata(concept_files.size)
 
     self
   end
@@ -175,6 +181,7 @@ class DatasetValidator
       unless loc["data"].is_a?(Hash) && lang
         error("#{basename}: localized concept missing data or language_code")
       end
+      @actual_languages << lang if lang
     end
   end
 
@@ -382,6 +389,75 @@ class DatasetValidator
       (reg["refAliases"] || []).each { |a| refs << a }
     end
     refs
+  end
+
+  # Each dataset directory is a GCR (Glossarist Concept Repository) dataset:
+  # metadata.yaml is the package metadata and must agree with the concepts
+  # on disk and the register. The build packages the directory into
+  # dist/data/<id>/<id>.gcr (scripts/build-gcr.mjs).
+  def check_gcr_metadata(file_count)
+    path = File.join(@dataset_path, "metadata.yaml")
+    unless File.exist?(path)
+      return error("metadata.yaml: missing GCR dataset metadata")
+    end
+
+    metadata = begin
+      YAML.load_file(path)
+    rescue Psych::SyntaxError => e
+      return error("metadata.yaml: parse error: #{e.message}")
+    end
+    unless metadata.is_a?(Hash)
+      return error("metadata.yaml: must be a top-level mapping")
+    end
+
+    required = %w[
+      shortname version title description created_at created_by
+      glossarist_version schema_version uri uri_prefix concept_count
+      languages statistics
+    ]
+    required.each do |key|
+      error("metadata.yaml: missing required field #{key.inspect}") unless metadata.key?(key)
+    end
+
+    shortname = metadata["shortname"]
+    if shortname && shortname.to_s != @id
+      error("metadata.yaml: shortname=#{shortname.inspect} does not match dataset id #{@id.inspect}")
+    end
+
+    if metadata.key?("concept_count") && metadata["concept_count"].to_i != file_count
+      error("metadata.yaml: concept_count=#{metadata["concept_count"]} but #{file_count} concept files on disk")
+    end
+
+    stats = metadata["statistics"]
+    if stats.is_a?(Hash)
+      unless stats.key?("total_concepts")
+        error("metadata.yaml: statistics.total_concepts is missing")
+      end
+      if stats.key?("total_concepts") && stats["total_concepts"].to_i != file_count
+        error("metadata.yaml: statistics.total_concepts=#{stats["total_concepts"]} but #{file_count} concept files on disk")
+      end
+      unless stats["languages"].is_a?(Array)
+        error("metadata.yaml: statistics.languages must be an array")
+      end
+    elsif metadata.key?("statistics")
+      error("metadata.yaml: statistics must be a mapping")
+    end
+
+    declared = Array(metadata["languages"]).map(&:to_s).to_set
+    actual = @actual_languages
+    if declared != actual
+      error("metadata.yaml: languages=#{declared.to_a.sort.inspect} but concepts localize #{actual.to_a.sort.inspect}")
+    end
+
+    if metadata["schema_version"] && @register.is_a?(Hash) && @register["schema_version"] &&
+       metadata["schema_version"].to_s != @register["schema_version"].to_s
+      error("metadata.yaml: schema_version=#{metadata["schema_version"].inspect} differs from register.yaml schema_version=#{@register["schema_version"].inspect}")
+    end
+
+    urn = @register.is_a?(Hash) ? @register["urn"] : nil
+    if metadata["uri_prefix"] && urn && metadata["uri_prefix"].to_s != urn.to_s
+      warning("metadata.yaml: uri_prefix=#{metadata["uri_prefix"].inspect} differs from register.yaml urn=#{urn.inspect}")
+    end
   end
 
   def error(msg)

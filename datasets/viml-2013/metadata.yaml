@@ -1,0 +1,32 @@
+---
+shortname: viml-2013
+version: 1.0.0
+title: OIML V 1:2013
+description: Superseded by the 2022 edition. 135 terms across 8 sections covering basic concepts, legal metrology activities, documents and marks, instrument classification, construction and operation, software in legal metrology, and conformity assessment.
+owner: OIML
+tags:
+  - metrology
+  - legal
+  - oiml
+  - vocabulary
+concept_count: 135
+languages:
+  - eng
+  - fra
+created_at: '2026-12-21T00:00:00Z'
+created_by: oimlsmart/vocab GCR packager
+glossarist_version: 0.4.66
+schema_version: '3'
+uri: urn:oiml:pub:v:1:2013*
+uri_prefix: urn:oiml:pub:v:1:2013
+statistics:
+  total_concepts: 135
+  languages:
+    - eng
+    - fra
+  concepts_with_definitions: 135
+  concepts_with_sources: 37
+  concepts_by_status:
+    valid: 270
+homepage: https://vocab.oimlsmart.org/vocab
+repository: https://github.com/oimlsmart/vocab

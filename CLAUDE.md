@@ -165,6 +165,8 @@ The validator (`scripts/validate_datasets.rb`) verifies that every URN-prefixed 
 
 Datasets are authoritative — hand-curated by editors. To fix data, edit the YAML directly. Do not regenerate from source (the original scrapers are in `scripts/historical/` for provenance only).
 
+Every `datasets/<id>/` directory is a GCR (Glossarist Concept Repository) dataset in the Glossarist v3 schema: `metadata.yaml` + `register.yaml` + `concepts/*.yaml` + `bibliography.yaml`. GCR is first class: `npm run gcr:metadata` regenerates `metadata.yaml`, `scripts/validate_datasets.rb` validates it against the concepts and register, and `npm run build` packages `dist/data/<id>/<id>.gcr` (validated, listed in manifest `bulkFormats`, served by `/v1/registers/{id}/exports/gcr`). After adding, removing, or re-localizing concepts, run `npm run gcr:metadata`.
+
 ### G18 (OIML G 18:2010 — term-usage registry)
 
 `datasets/g18-2010/` is **preserved as canonical source data** (2132 entries, 1207 unique terms, 287 with multiple publication instances, 101 cross-refs to VIM/VIML). It is **disabled in the concept-browser** (not in `site-config.yml`; see PR #41) because G 18 is structurally a *term-usage registry*, not a vocabulary — VIM/VIML are *authoritative concept definitions*; G 18 is *observations of where terms are used across OIML publications*.

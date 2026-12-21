@@ -1,0 +1,39 @@
+---
+shortname: g18-2010
+version: 1.0.0
+title: OIML G 18:2010
+description: |
+  Alphabetical list of terms defined in OIML Recommendations and Documents
+  (2132 terms from 88 source publications). 1207 unique terms; 287 terms
+  appear in multiple publications (one entry per term-in-publication instance).
+  101 entries have `related` (type `see`) edges to VIM/VIML concepts.
+
+  Preserved here as canonical source data - not deleted. The new sister
+  project `oimlsmart/g18-registry` consumes this data and renders it as a
+  term-usage registry (per-term views, per-TC views, AI consistency checks).
+
+  See https://github.com/oimlsmart/g18-registry and issue #42.
+owner: OIML
+tags:
+  - glossary
+  - terms
+  - oiml
+concept_count: 2125
+languages:
+  - eng
+created_at: '2026-12-21T00:00:00Z'
+created_by: oimlsmart/vocab GCR packager
+glossarist_version: 0.4.66
+schema_version: '3'
+uri: urn:oiml:pub:g:18:2010*
+uri_prefix: urn:oiml:pub:g:18:2010
+statistics:
+  total_concepts: 2125
+  languages:
+    - eng
+  concepts_with_definitions: 2125
+  concepts_with_sources: 2118
+  concepts_by_status:
+    valid: 2125
+homepage: https://vocab.oimlsmart.org/vocab
+repository: https://github.com/metanorma/oiml-terms

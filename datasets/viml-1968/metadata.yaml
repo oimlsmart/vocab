@@ -1,0 +1,30 @@
+---
+shortname: viml-1968
+version: 1.0.0
+title: OIML V 1:1968
+description: First edition, French only. 276 terms across 10 sections covering metrology, legal metrology, activities, documents and marks, quantities and units, measurements, measuring instruments and standards, instrument construction, errors, and conditions of use and metrological qualities. OCR-derived dataset containing typographical errors.
+owner: OIML
+tags:
+  - metrology
+  - legal
+  - oiml
+  - vocabulary
+concept_count: 276
+languages:
+  - fra
+created_at: '2026-12-21T00:00:00Z'
+created_by: oimlsmart/vocab GCR packager
+glossarist_version: 0.4.66
+schema_version: '3'
+uri: urn:oiml:pub:v:1:1968*
+uri_prefix: urn:oiml:pub:v:1:1968
+statistics:
+  total_concepts: 276
+  languages:
+    - fra
+  concepts_with_definitions: 276
+  concepts_with_sources: 0
+  concepts_by_status:
+    valid: 276
+homepage: https://vocab.oimlsmart.org/vocab
+repository: https://github.com/oimlsmart/vocab

@@ -1,0 +1,36 @@
+---
+shortname: g18-202X
+version: 1.0.0
+title: OIML G 18:202X
+description: |
+  Alphabetical list of terms defined in OIML Recommendations and Documents
+  (Edition 202X, 2nd Committee Draft — TC1/P3/N008). 2816 entries from
+  current OIML publications. English only (E).
+
+  Source: reference-docs/TC1_P3_N008-2CD_revision_of_G18-clean.docx
+  Status: draft (2CD). Year placeholder "202X" to be updated upon
+  publication.
+owner: OIML
+tags:
+  - glossary
+  - terms
+  - oiml
+concept_count: 2814
+languages:
+  - eng
+created_at: '2026-12-21T00:00:00Z'
+created_by: oimlsmart/vocab GCR packager
+glossarist_version: 0.4.66
+schema_version: '3'
+uri: urn:oiml:pub:g:18:202X*
+uri_prefix: urn:oiml:pub:g:18:202X
+statistics:
+  total_concepts: 2814
+  languages:
+    - eng
+  concepts_with_definitions: 2814
+  concepts_with_sources: 480
+  concepts_by_status:
+    valid: 2814
+homepage: https://vocab.oimlsmart.org/vocab
+repository: https://github.com/oimlsmart/vocab
