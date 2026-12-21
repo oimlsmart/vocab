@@ -54,6 +54,9 @@ const ROUTES = ['/', '/dataset/viml-2022/concept/1.01', '/about'];
 const ROUTES_390 = [...ROUTES, '/ask', '/sparql', '/entities?register=vim-2012', '/conformance', '/search', '/dataset/vim-2012', '/agents'];
 // Injected by the zone at the edge, not by the build (see the header).
 const ANALYTICS_HOSTS = new Set(['static.cloudflareinsights.com']);
+// First-party register API origin (features.apiBase); the front door serves
+// the SPA from oimlsmart.org while the API lives on the worker host.
+const API_HOSTS = new Set(['vocab.oimlsmart.org']);
 const DECOR = new Set(['/', '|', '·', '•']); // separators: pure decoration, WCAG-exempt
 const MARKERS = new Set(['→', '⟶', '✦', '◆', '❖', '▾', '▸']); // glyph markers: non-text, need 3:1
 
@@ -102,11 +105,15 @@ function classify(f) {
 
 const external = new Set();
 const analytics = new Set();
+const api = new Set();
 const watch = (page) => page.on('request', (r) => {
   try {
     const u = new URL(r.url());
     if (u.origin === origin) return;
-    (ANALYTICS_HOSTS.has(u.hostname) ? analytics : external).add(`${u.origin}${u.pathname}`);
+    const req = `${u.origin}${u.pathname}`;
+    if (ANALYTICS_HOSTS.has(u.hostname)) analytics.add(req);
+    else if (API_HOSTS.has(u.hostname)) api.add(req);
+    else external.add(req);
   } catch { /* ignore */ }
 });
 
@@ -189,6 +196,7 @@ await browser.close();
 
 if (external.size) failures.push(`external requests: ${[...external].join(', ')}`);
 console.log(`external requests: ${external.size ? [...external].join(', ') : 'none'}`);
+console.log(`api requests (first-party register API): ${api.size ? [...api].join(', ') : 'none'}`);
 console.log(`analytics beacons (allowed, edge-injected): ${analytics.size ? [...analytics].join(', ') : 'none'}`);
 
 if (failures.length) {
