@@ -1,0 +1,32 @@
+---
+shortname: viml-2000
+version: 1.0.0
+title: OIML V 1:2000
+description: Superseded by the 2013 edition. 44 terms across 4 sections covering basic terms in legal metrology, activities, documents and marks, and units and measuring instruments.
+owner: OIML
+tags:
+  - metrology
+  - legal
+  - oiml
+  - vocabulary
+concept_count: 44
+languages:
+  - eng
+  - fra
+created_at: '2026-12-21T00:00:00Z'
+created_by: oimlsmart/vocab GCR packager
+glossarist_version: 0.4.66
+schema_version: '3'
+uri: urn:oiml:pub:v:1:2000*
+uri_prefix: urn:oiml:pub:v:1:2000
+statistics:
+  total_concepts: 44
+  languages:
+    - eng
+    - fra
+  concepts_with_definitions: 44
+  concepts_with_sources: 2
+  concepts_by_status:
+    valid: 88
+homepage: https://vocab.oimlsmart.org/vocab
+repository: https://github.com/oimlsmart/vocab

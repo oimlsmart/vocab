@@ -36,12 +36,13 @@ second base.
 
 1. **Site build.** `npm run build` (this repo) → `scripts/sync-public-assets.mjs`
    (copies the self-hosted font kit `fonts/` → `public/fonts/`), then
-   `concept-browser build` with `base_path: /vocab/`, then two post-build
-   passes over `dist/`: `scripts/inject-robots.mjs` and
-   `scripts/inject-brand.mjs` (brand stylesheet and same-origin font link,
-   Google Fonts tags removed — see "Branding and accessibility"). CI
-   validates the datasets (`scripts/validate_datasets.rb`) and builds on
-   every push and PR.
+   `concept-browser build` with `base_path: /vocab/`, then three post-build
+   passes over `dist/`: `scripts/build-gcr.mjs` (packages each built GCR
+   dataset into `dist/data/<id>/<id>.gcr` and validates it), then
+   `scripts/inject-robots.mjs` and `scripts/inject-brand.mjs` (brand
+   stylesheet and same-origin font link, Google Fonts tags removed — see
+   "Branding and accessibility"). CI validates the datasets
+   (`scripts/validate_datasets.rb`) and builds on every push and PR.
 2. **Upload.** The built tree goes to R2 under
    `builds/<build-id>/site/vocab/…` via glossarist-server's
    `scripts/upload-site-mount.mjs` (batched through the worker's
@@ -49,7 +50,9 @@ second base.
 3. **Ingest.** glossarist-server's
    `scripts/ingest.mjs --data <this repo>/dist/data --site <this repo>/dist
    --ontologies <concept-model dist> --build-id <id> --push
-   [--r2-via <worker-url>]` writes the D1 index and the R2 aggregates. For
+   [--r2-via <worker-url>]` writes the D1 index and the R2 aggregates
+   (including each register's `<id>.gcr` package, served by
+   `/v1/registers/{id}/exports/gcr`). For
    multi-tenant deployments every tenant is uploaded with `--no-switch`
    first; one final ingest run then flips the serving switch (KV build id),
    so the origin never serves a half-populated build. Before the flip the
@@ -98,12 +101,34 @@ VIML 1968/2000/2013/2022 and VIM 1984/1984-Cor.1/1993/2007/2010/2012 plus
 `oiml-complete` (this repo); `si-units`, `si-quantities`, `si-reference`
 (units tenant); `cie-2011`, `cie-2020` (CIE tenant). Five-plus languages.
 
-## Datasets are the source of truth
+## Datasets are the source of truth (GCR first class)
 
-`datasets/<id>/` holds Glossarist v3 YAML. Edition lineage
-(supersedes/equivalent edges) is encoded in the datasets themselves; the
-ingest reads it and nothing else derives it. `scripts/historical/` seeded
-the editions once — do not re-run those.
+`datasets/<id>/` is a **GCR (Glossarist Concept Repository)** dataset in the
+Glossarist v3 schema: `metadata.yaml` (GCR package metadata),
+`register.yaml`, `concepts/*.yaml` (managed multi-document concept files),
+`bibliography.yaml`, and optional `images/`. GCR is first-class throughout
+the pipeline:
+
+- `scripts/generate-gcr-metadata.mjs` (`npm run gcr:metadata`) derives
+  `metadata.yaml` from `register.yaml` and the concepts (shortname, version,
+  title, description, uri/uri_prefix, statistics, languages, concept_count).
+- `scripts/validate_datasets.rb` validates the GCR metadata against the
+  concepts and register (required fields, shortname, concept_count,
+  statistics.total_concepts, languages, schema_version) in addition to the
+  v3 concept and relation invariants.
+- `scripts/build-gcr.mjs` packages each built dataset as the standard GCR
+  ZIP `dist/data/<id>/<id>.gcr` (metadata.yaml + register.yaml +
+  bibliography.yaml + concepts/), validates it with the glossarist GCR
+  validator, and registers it in the dataset manifest's `bulkFormats` so
+  the dataset page's Downloads card offers it. The archive is deterministic
+  (fixed entry dates, sorted entries).
+- glossarist-server's ingest copies `<id>.gcr` into the build's R2
+  aggregates, so `/v1/registers/{id}/exports/gcr` returns the same package
+  (the `gcr` format listed in the API and the conformance report).
+
+Edition lineage (supersedes/equivalent edges) is encoded in the datasets
+themselves; the ingest reads it and nothing else derives it.
+`scripts/historical/` seeded the editions once — do not re-run those.
 
 ## Branding and accessibility (the browser build)
 

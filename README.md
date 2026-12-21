@@ -52,6 +52,10 @@ The `viml-glossarist/` directory contains the Glossarist v3 dataset with **135 c
 
 Each concept is a YAML file with English and French designations, definitions, notes, examples, and source references.
 
+### GCR dataset format
+
+Every `datasets/<id>/` directory is a GCR (Glossarist Concept Repository) dataset in the Glossarist v3 schema: `metadata.yaml` (GCR package metadata), `register.yaml`, `concepts/*.yaml`, `bibliography.yaml`, plus optional `images/`. GCR is the first-class dataset format — the validator checks the GCR metadata against the concepts and register, and the build packages each dataset into the standard GCR ZIP `dist/data/<id>/<id>.gcr` (also registered in the dataset manifest's `bulkFormats` and served as the register's `gcr` export). See `docs/spec/architecture.md`, "Datasets are the source of truth".
+
 ## Building locally
 
 Prerequisites: Node.js 20+
@@ -61,7 +65,7 @@ npm install
 npm run build
 ```
 
-`npm run build` copies the self-hosted font kit into `public/fonts/`, runs `concept-browser build` (which reads `site-config.yml`, generates the static data from the datasets' `localPath`s and builds the SPA into `dist/`), then applies two post-build passes: `scripts/inject-robots.mjs` and `scripts/inject-brand.mjs`. The brand pass removes the package's Google Fonts tags, links the same-origin font kit and injects the brand stylesheet (see `docs/spec/architecture.md`, "Branding and accessibility").
+`npm run build` copies the self-hosted font kit into `public/fonts/`, runs `concept-browser build` (which reads `site-config.yml`, generates the static data from the datasets' `localPath`s and builds the SPA into `dist/`), then applies three post-build passes: `scripts/build-gcr.mjs` (packages each built dataset as a GCR archive at `dist/data/<id>/<id>.gcr` and validates it), `scripts/inject-robots.mjs` and `scripts/inject-brand.mjs`. The brand pass removes the package's Google Fonts tags, links the same-origin font kit and injects the brand stylesheet (see `docs/spec/architecture.md`, "Branding and accessibility").
 
 To preview the build:
 
@@ -117,6 +121,8 @@ All configuration comes from `site-config.yml` — the only env var is `GITHUB_T
 ## Updating the dataset
 
 Datasets under `datasets/**/*.yaml` are authoritative — human editors curate them by hand, one entry at a time. To fix data, edit the YAML directly with surgical changes.
+
+Each dataset's `metadata.yaml` is derived from `register.yaml` and the concept files; after adding, removing, or re-localizing concepts, regenerate it with `npm run gcr:metadata` (the validator fails when metadata and concepts disagree).
 
 The active `scripts/` directory contains only read-only tools:
 - `scripts/validate_datasets.rb` — CI gate, invariant checking

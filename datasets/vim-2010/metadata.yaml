@@ -1,0 +1,31 @@
+---
+shortname: vim-2010
+version: 1.0.0
+title: OIML V 2-200:2010
+description: Superseded by the 2012 edition. 143 concepts in 5 chapters with corrected definitions covering quantities and units, measurements, devices for measurement, properties of measuring devices, and measurement standards.
+owner: OIML
+tags:
+  - metrology
+  - oiml
+  - vocabulary
+concept_count: 144
+languages:
+  - eng
+  - fra
+created_at: '2026-12-21T00:00:00Z'
+created_by: oimlsmart/vocab GCR packager
+glossarist_version: 0.4.66
+schema_version: '3'
+uri: urn:oiml:pub:v:2:2010*
+uri_prefix: urn:oiml:pub:v:2:2010
+statistics:
+  total_concepts: 144
+  languages:
+    - eng
+    - fra
+  concepts_with_definitions: 144
+  concepts_with_sources: 0
+  concepts_by_status:
+    valid: 288
+homepage: https://vocab.oimlsmart.org/vocab
+repository: https://github.com/oimlsmart/vocab
