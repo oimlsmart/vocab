@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use the OIML SMART vocabulary datasets or concept browser, please cite it using the metadata below."
+type: dataset
+title: "OIML SMART vocabulary datasets (VIM, VIML, G 18)"
+abstract: "Glossarist v3 datasets for the International Vocabulary of Metrology (VIM) and the International Vocabulary of Legal Metrology (VIML) across editions, plus the G 18 term-usage registry datasets, served by the VIML concept browser."
+authors:
+  - name: "OIML SMART"
+repository-code: "https://github.com/oimlsmart/vocab"
+url: "https://www.oimlsmart.org/vocab/"
+license: MIT
+keywords:
+  - OIML
+  - VIM
+  - VIML
+  - G 18
+  - terminology
+  - legal metrology
