@@ -65,7 +65,7 @@ npm install
 npm run build
 ```
 
-`npm run build` copies the self-hosted font kit into `public/fonts/`, runs `concept-browser build` (which reads `site-config.yml`, generates the static data from the datasets' `localPath`s and builds the SPA into `dist/`), then applies three post-build passes: `scripts/build-gcr.mjs` (packages each built dataset as a GCR archive at `dist/data/<id>/<id>.gcr` and validates it), `scripts/inject-robots.mjs` and `scripts/inject-brand.mjs`. The brand pass removes the package's Google Fonts tags, links the same-origin font kit and injects the brand stylesheet (see `docs/spec/architecture.md`, "Branding and accessibility").
+`npm run build` copies the self-hosted font kit into `public/fonts/`, runs `concept-browser build` (which reads `site-config.yml`, generates the static data from the datasets' `localPath`s and builds the SPA into `dist/`), then applies post-build passes: `scripts/build-gcr.mjs` (packages each built dataset as a GCR archive at `dist/data/<id>/<id>.gcr` and validates it), `scripts/build-package-metadata.mjs` (writes `SHA256SUMS`, Frictionless `datapackage.json`, RO-Crate `ro-crate-metadata.json` and schema.org `dataset.jsonld`), `scripts/inject-robots.mjs` and `scripts/inject-brand.mjs`. The brand pass removes the package's Google Fonts tags, links the same-origin font kit and injects the brand stylesheet (see `docs/spec/architecture.md`, "Branding and accessibility").
 
 To preview the build:
 

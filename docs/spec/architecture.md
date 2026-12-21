@@ -36,9 +36,13 @@ second base.
 
 1. **Site build.** `npm run build` (this repo) → `scripts/sync-public-assets.mjs`
    (copies the self-hosted font kit `fonts/` → `public/fonts/`), then
-   `concept-browser build` with `base_path: /vocab/`, then three post-build
+   `concept-browser build` with `base_path: /vocab/`, then post-build
    passes over `dist/`: `scripts/build-gcr.mjs` (packages each built GCR
-   dataset into `dist/data/<id>/<id>.gcr` and validates it), then
+   dataset into `dist/data/<id>/<id>.gcr` and validates it),
+   `scripts/build-package-metadata.mjs` (writes the corpus-download
+   descriptors — `SHA256SUMS`, `datapackage.json` (Frictionless),
+   `ro-crate-metadata.json` (RO-Crate 1.1) and `dataset.jsonld`
+   (schema.org Dataset) — beside the distributions), then
    `scripts/inject-robots.mjs` and `scripts/inject-brand.mjs` (brand
    stylesheet and same-origin font link, Google Fonts tags removed — see
    "Branding and accessibility"). CI validates the datasets
@@ -125,6 +129,12 @@ the pipeline:
 - glossarist-server's ingest copies `<id>.gcr` into the build's R2
   aggregates, so `/v1/registers/{id}/exports/gcr` returns the same package
   (the `gcr` format listed in the API and the conformance report).
+- `scripts/build-package-metadata.mjs` writes the corpus-download
+  descriptors beside the distributions in `dist/data/<id>/`:
+  `SHA256SUMS`, a Frictionless `datapackage.json`, an RO-Crate 1.1
+  `ro-crate-metadata.json` and a schema.org `dataset.jsonld` (with each
+  distribution's SHA-256 and size). SWHIDs and DOIs remain owner-gated
+  (archival / DOI registration).
 
 Edition lineage (supersedes/equivalent edges) is encoded in the datasets
 themselves; the ingest reads it and nothing else derives it.
