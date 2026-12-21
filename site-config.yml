@@ -163,7 +163,12 @@ features:
   graph: true
   about: true
   search: true
-  # The register showcase: live, same-origin, and honest about failures.
+  # The register API origin. The concept-browser defaults to same-origin,
+  # which is right on vocab.oimlsmart.org but not when the front door
+  # serves the SPA under oimlsmart.org/vocab (or www): point the
+  # showcase views at the worker (its API sends CORS *).
+  apiBase: https://vocab.oimlsmart.org
+  # The register showcase: live and honest about failures.
   ask: true
   sparql: true
   entities: vim-2012
