@@ -1,0 +1,15 @@
+{
+  "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+  "@type": "Dataset",
+  "name": "OIML SMART vocabulary datasets (VIM, VIML, G 18)",
+  "description": "Glossarist v3 datasets for the International Vocabulary of Metrology (VIM) and the International Vocabulary of Legal Metrology (VIML) across editions, plus the G 18 term-usage registry datasets, served by the VIML concept browser.",
+  "license": "https://spdx.org/licenses/MIT",
+  "codeRepository": "https://github.com/oimlsmart/vocab",
+  "url": "https://www.oimlsmart.org/vocab/",
+  "author": {
+    "@type": "Organization",
+    "name": "OIML SMART"
+  },
+  "keywords": ["OIML", "VIM", "VIML", "G 18", "terminology", "legal metrology"],
+  "programmingLanguage": ["Ruby", "JavaScript"]
+}
