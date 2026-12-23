@@ -1,4 +1,4 @@
-name: build_deploy
+name: build
 
 on:
   push:
@@ -10,8 +10,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -58,20 +56,3 @@ jobs:
           node docs/presentations/2026-12-viml-register/preview-proxy.mjs dist 8899 &
           for i in $(seq 1 20); do curl -sf -o /dev/null http://localhost:8899/vocab/ && break; sleep 0.5; done
           node scripts/audit_brand.mjs http://localhost:8899/vocab
-
-      - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: dist
-
-  deploy:
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    if: ${{ github.ref == 'refs/heads/main' }}
-    runs-on: ubuntu-latest
-    needs: build
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
