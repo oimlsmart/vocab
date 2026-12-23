@@ -173,6 +173,6 @@ Every `datasets/<id>/` directory is a GCR (Glossarist Concept Repository) datase
 
 `datasets/g18-202X/` is the **new draft edition** (Edition 202X, 2CD — TC1/P3/N008). 2689 entries extracted from `reference-docs/TC1_P3_N008-2CD_revision_of_G18-clean.docx`. Status: `draft`. Year placeholder "202X" to be updated upon publication.
 
-The dedicated UI for G 18 lives in a separate repo: [`oimlsmart/g18-registry`](https://github.com/oimlsmart/g18-registry) — deployed at https://oimlsmart.github.io/g18-registry/ and tracks implementation steps 2–6 (per-term model migration, TC/SC attribution, browsing UI, AI consistency checks). See issue [#42](https://github.com/oimlsmart/vocab/issues/42) for the full direction.
+The G 18 registry UI is served at https://g18.oimlsmart.org/ from the oimlsmart/concepts-management web app (the earlier `oimlsmart/g18-registry` repo tracked implementation steps 2–6: per-term model migration, TC/SC attribution, browsing UI, AI consistency checks). See issue [#42](https://github.com/oimlsmart/vocab/issues/42) for the full direction.
 
-**Do not delete `datasets/g18-2010/` or `datasets/g18-202X/`** from this repo. They are the source-of-truth consumed by the g18-registry migration.
+**Do not delete `datasets/g18-2010/` or `datasets/g18-202X/`** from this repo. They are the source-of-truth consumed by the G 18 registry service.
