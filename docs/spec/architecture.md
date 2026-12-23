@@ -73,8 +73,8 @@ second base.
    API paths; `/` is the server-rendered front door (glossarist-server
    `src/home.ts`, ADR 0006) built live from the register catalog.
 
-GitHub Pages: this repo's CI still publishes to `oimlsmart.github.io/vocab`;
-treat it as a static mirror, not the production path.
+GitHub Pages has been retired: production is the Worker at
+`vocab.oimlsmart.org` (and its `/vocab` mount behind `www.oimlsmart.org`).
 
 ## Machine surfaces (read-only unless stated)
 
