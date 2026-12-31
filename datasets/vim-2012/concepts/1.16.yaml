@@ -6,40 +6,40 @@ data:
     fra: a835ac49-3816-4f1d-a448-9102e2697aaf
   domains:
   - concept_id: section-1
-    source: urn:oiml:pub:v:2:2012
+    source: 'urn:oiml:pub:v:2:2012'
     ref_type: section
 status: valid
 id: 5fb6a994-545a-4e8f-a27a-4d498389baa6
 related:
 - type: compare
   ref:
-    source: urn:oiml:pub:v:1:2022
+    source: 'urn:oiml:pub:v:1:2022'
     id: '0.02'
 - type: supersedes
   ref:
-    source: urn:oiml:pub:v:2:2007
+    source: 'urn:oiml:pub:v:2:2007'
     id: '1.16'
 - type: narrower_generic
   ref:
-    source: urn:oiml:pub:v:2:2012
+    source: 'urn:oiml:pub:v:2:2012'
     id: '1.13'
 - type: related_concept
   ref:
-    source: urn:oiml:pub:v:2:2012
+    source: 'urn:oiml:pub:v:2:2012'
     id: '1.6'
+- type: exact_match
+  ref:
+    source: 'urn:oiml:pub:v:1:2022'
+    id: '0.02'
+  content:
+    eng: International System of Units
 schema_version: '3'
 ---
 data:
-  dates:
-  - date: '2012-01-01T00:00:00+00:00'
-    type: accepted
-  definition:
-  - content: "{{1.13,system of units}}, based on the {{1.6,International System of Quantities}},
-      their names and symbols, including a series of prefixes and their names and symbols,
-      together with rules for their use, adopted by the General Conference on Weights and Measures (CGPM)"
-  examples: []
-  id: 1.16-eng
   language_code: eng
+  entry_status: valid
+  definition:
+  - content: '{{1.13,system of units}}, based on the {{1.6,International System of Quantities}}, their names and symbols, including a series of prefixes and their names and symbols, together with rules for their use, adopted by the General Conference on Weights and Measures (CGPM)'
   notes:
   - content: |-
       The SI is founded on the seven {{1.4,base quantities}} of the {{1.6,ISQ}} and the names and symbols of the corresponding {{1.10,base units}} that are contained in the following table.
@@ -101,13 +101,9 @@ data:
       candela
       | stem:["unitsml(cd)"]
       |===
-  - content: The *base units* and the {{1.12,coherent derived units}} of the SI
-      form a coherent set, designated the "set of coherent SI units".
-  - content: For a full description and explanation of the International System of Units,
-      see the current edition of the SI brochure published by the Bureau International des
-      Poids et Mesures (BIPM) and available on the BIPM website.
-  - content: In {{1.21,quantity calculus}}, the quantity 'number of entities' is
-      often considered to be a base quantity, with the base unit one, symbol 1.
+  - content: 'The *base units* and the {{1.12,coherent derived units}} of the SI form a coherent set, designated the "set of coherent SI units".'
+  - content: 'For a full description and explanation of the International System of Units, see the current edition of the SI brochure published by the Bureau International des Poids et Mesures (BIPM) and available on the BIPM website.'
+  - content: 'In {{1.21,quantity calculus}}, the quantity ''number of entities'' is often considered to be a base quantity, with the base unit one, symbol 1.'
   - content: |-
       The SI prefixes for {{1.17,multiples of units}} and {{1.18,submultiples of units}} are:
 
@@ -231,22 +227,17 @@ data:
     related:
     - type: abbreviated_form_for
       target: International System of Units
+  dates:
+  - type: accepted
+    date: '2012-01-01T00:00:00+00:00'
 date_accepted: '2012-01-01T00:00:00+00:00'
-entry_status: valid
 id: 2d18389c-b377-4a36-a635-d965f1e0e1c1
 ---
 data:
-  dates:
-  - date: '2012-01-01T00:00:00+00:00'
-    type: accepted
-  definition:
-  - content: "{{1.13,système d'unités}}, fondé sur le {{1.6,Système international de grandeurs}},
-      comportant les noms et symboles des unités, une série de préfixes avec leurs noms et
-      symboles, ainsi que des règles pour leur emploi, adopté par la Conférence générale
-      des poids et mesures (CGPM)"
-  examples: []
-  id: 1.16-fra
   language_code: fra
+  entry_status: valid
+  definition:
+  - content: '{{1.13,système d''unités}}, fondé sur le {{1.6,Système international de grandeurs}}, comportant les noms et symboles des unités, une série de préfixes avec leurs noms et symboles, ainsi que des règles pour leur emploi, adopté par la Conférence générale des poids et mesures (CGPM)'
   notes:
   - content: |-
       Le SI est fondé sur les sept {{1.4,grandeurs de base}} de l'{{1.6,ISQ}}. Les noms et les symboles des {{1.10,unités de base}} sont donnés dans le tableau suivant.
@@ -307,13 +298,9 @@ data:
       candela
       | stem:["unitsml(cd)"]
       |===
-  - content: Les *unités de base* et les {{1.12,unités dérivées cohérentes}} du SI forment
-      un ensemble cohérent, appelé «ensemble des unités SI cohérentes».
-  - content: Pour une description et une explication complètes du Système international
-      d'unités, voir la dernière édition de la brochure du SI publiée par le Bureau
-      international des poids et mesures (BIPM) et disponible sur le site internet du BIPM.
-  - content: En {{1.21,algèbre des grandeurs}}, la grandeur «nombre d'entités» est
-      souvent considérée comme une grandeur de base, avec l'unité de base un, symbole 1.
+  - content: 'Les *unités de base* et les {{1.12,unités dérivées cohérentes}} du SI forment un ensemble cohérent, appelé «ensemble des unités SI cohérentes».'
+  - content: 'Pour une description et une explication complètes du Système international d''unités, voir la dernière édition de la brochure du SI publiée par le Bureau international des poids et mesures (BIPM) et disponible sur le site internet du BIPM.'
+  - content: 'En {{1.21,algèbre des grandeurs}}, la grandeur «nombre d''entités» est souvent considérée comme une grandeur de base, avec l''unité de base un, symbole 1.'
   - content: |-
       Les préfixes SI pour les {{1.17,multiples des unités}} et {{1.18,sous-multiples des unités}} sont:
 
@@ -430,15 +417,17 @@ data:
   terms:
   - type: expression
     normative_status: preferred
-    designation: Système international d'unités
+    designation: 'Système international d''unités'
   - type: abbreviation
     normative_status: admitted
     designation: SI
-    related:
-    - type: abbreviated_form_for
-      target: Système international d'unités
     grammar_info:
     - gender: m
+    related:
+    - type: abbreviated_form_for
+      target: 'Système international d''unités'
+  dates:
+  - type: accepted
+    date: '2012-01-01T00:00:00+00:00'
 date_accepted: '2012-01-01T00:00:00+00:00'
-entry_status: valid
 id: a835ac49-3816-4f1d-a448-9102e2697aaf
