@@ -12,7 +12,7 @@
     "audit": "node scripts/audit_brand.mjs"
   },
   "dependencies": {
-    "@glossarist/concept-browser": "^0.8.19",
+    "@glossarist/concept-browser": "^0.8.25",
     "glossarist": "^0.4.65",
     "js-yaml": "^4.3.2",
     "jszip": "^3.10.2"
